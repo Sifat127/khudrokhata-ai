@@ -639,7 +639,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
         <div class="kpi-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide" data-i18n="kpi_sales">মোট বিক্রি (নগদ + MFS + আদায়)</span>
+              <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide" data-i18n="kpi_sales">মোট বিক্রি (নগদ + MFS)</span>
               <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold">৳</span>
             </div>
             <p id="kpiTotalSales" class="text-2xl font-bold text-slate-900">৳ ০</p>
@@ -1249,7 +1249,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           nav_inventory: 'ইনভেন্টরি ও স্টক',
           nav_credit: 'ক্রেডিট স্কোর',
           nav_loans: 'SME লোন ও বিকাশ/নগদ',
-          kpi_sales: 'মোট বিক্রি (নগদ + MFS + আদায়)',
+          kpi_sales: 'মোট বিক্রি (নগদ + MFS)',
           kpi_baki: 'মোট বাকি পাওনা',
           kpi_cashflow: 'নিট নগদ প্রবাহ',
           kpi_score: 'ফাইন্যান্সিয়াল হেলথ স্কোর',
@@ -1262,7 +1262,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           nav_inventory: 'Inventory & Stock',
           nav_credit: 'Credit Score',
           nav_loans: 'SME Loans & MFS',
-          kpi_sales: 'Total Sales (Cash + MFS + Collection)',
+          kpi_sales: 'Total Sales (Cash + MFS)',
           kpi_baki: 'Outstanding Baki',
           kpi_cashflow: 'Net Cashflow',
           kpi_score: 'Financial Health Score',
@@ -1420,7 +1420,8 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
       function buildEnglishReply(tx, metrics) {
         const cust = bnToRomanForEnglishTTS(tx.customer);
         const item = bnToRomanForEnglishTTS(tx.item) || 'groceries';
-        const qtyStr = tx.qty && tx.qty > 1 ? (tx.qty + ' units of ') : '';
+        const unitEn = { 'কেজি': 'kg', 'গ্রাম': 'gram', 'লিটার': 'litre', 'পিস': 'pcs', 'ডজন': 'dozen', 'প্যাকেট': 'packet' }[tx.unit] || tx.unit || 'units';
+        const qtyStr = tx.qty && tx.qty > 0 && tx.unit ? (tx.qty + ' ' + unitEn + ' of ') : (tx.qty && tx.qty > 1 ? (tx.qty + ' units of ') : '');
         if (tx.type === 'baki_sale' && tx.item === 'বাকি যোগ') {
           return tx.amount + ' taka added for ' + cust + '. Saved in the baki khata.';
         }
@@ -1428,7 +1429,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           return cust + ' took ' + qtyStr + item + ' worth ' + tx.amount + ' taka on baki. Entry saved.';
         }
         if (tx.type === 'baki_collection') {
-          return cust + ' paid ' + tx.amount + ' taka. Due settled and recorded as cash out.';
+          return cust + ' paid ' + tx.amount + ' taka' + (tx.item && tx.item !== 'বাকি পরিশোধ' ? ' for ' + qtyStr + item : '') + '. Due settled, minus from baki, recorded as cash out.';
         }
         if (tx.type === 'mfs_sale') {
           return cust + ' paid ' + tx.amount + ' taka via ' + tx.method + '. Added to digital ledger.';
@@ -1575,13 +1576,14 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           else if (tx.type === 'mfs_sale') totalMfsSales += amt;
           else if (tx.type === 'baki_sale') {
             totalBakiGiven += amt;
-            if (!customers[tx.customer]) customers[tx.customer] = { given: 0, collected: 0, count: 0, lastTs: tx.ts };
+            if (!customers[tx.customer]) customers[tx.customer] = { given: 0, collected: 0, count: 0, lastTs: tx.ts, items: [] };
             customers[tx.customer].given += amt;
+            customers[tx.customer].items.push({ item: tx.item, qty: tx.qty, unit: tx.unit || '', amount: amt });
             customers[tx.customer].count += 1;
             customers[tx.customer].lastTs = Math.max(customers[tx.customer].lastTs, tx.ts);
           } else if (tx.type === 'baki_collection') {
             totalBakiCollected += amt;
-            if (!customers[tx.customer]) customers[tx.customer] = { given: 0, collected: 0, count: 0, lastTs: tx.ts };
+            if (!customers[tx.customer]) customers[tx.customer] = { given: 0, collected: 0, count: 0, lastTs: tx.ts, items: [] };
             customers[tx.customer].collected += amt;
             customers[tx.customer].count += 1;
             customers[tx.customer].lastTs = Math.max(customers[tx.customer].lastTs, tx.ts);
@@ -1590,16 +1592,16 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           }
         });
 
-        const totalSales = totalCashSales + totalMfsSales + totalBakiCollected;
+        const totalSales = totalCashSales + totalMfsSales; // baki collection is NOT a sale: it only reduces outstanding due
         const outstandingBaki = Math.max(0, totalBakiGiven - totalBakiCollected);
-        const netCashflow = totalSales - totalExpenses;
+        const netCashflow = totalCashSales + totalMfsSales + totalBakiCollected - totalExpenses; // collected cash still counts as cash in
 
         // 1. Baki Recovery Ratio (30%)
         const recoveryRatio = totalBakiGiven > 0 ? Math.min(1, totalBakiCollected / totalBakiGiven) : 0.85;
         const recoveryScore = Math.round(recoveryRatio * 100);
 
         // 2. Cashflow Stability & Margin (25%)
-        const inflow = totalSales + totalBakiGiven;
+        const inflow = totalSales + totalBakiGiven + totalBakiCollected;
         const marginRatio = inflow > 0 ? Math.max(0.2, Math.min(1, (netCashflow + totalExpenses * 0.45) / inflow)) : 0.6;
         const cashflowScore = Math.round(marginRatio * 100);
 
@@ -1702,7 +1704,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
       function buildNaturalBanglaReply(tx, metrics) {
         const amtBn = toBnNumAlways(tx.amount);
         const inv = state.inventory.find(function (i) { return i.name === tx.item; });
-        const unit = inv ? inv.unit : '';
+        const unit = tx.unit || (inv ? inv.unit : '');
         const qtyPhrase = (tx.qty && tx.qty > 0 && unit) ? (toBnNumAlways(tx.qty) + ' ' + unit + ' ') : '';
         if (tx.type === 'baki_sale' && tx.item === 'বাকি যোগ') {
           return tx.customer.replace(/\s+(ভাই|চাচা|আপা|মিয়া)$/, '') + 'ের ' + amtBn + ' টাকা add হয়েছে। বাকি খাতায় যোগ হয়েছে।';
@@ -1711,7 +1713,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           return tx.customer + ' ' + amtBn + ' টাকার ' + qtyPhrase + tx.item + ' বাকি নিলো। বাকি খাতায় সংরক্ষণ হয়েছে।';
         }
         if (tx.type === 'baki_collection') {
-          return tx.customer.replace(/\s+(ভাই|চাচা|আপা|মিয়া)$/, '') + 'ের ' + amtBn + ' টাকা পাওনা পরিশোধ হয়েছে। হিসাব থেকে বাদ গেছে, ক্যাশ আউট হিসেবে লেখা হয়েছে।';
+          return tx.customer.replace(/\s+(ভাই|চাচা|আপা|মিয়া)$/, '') + 'ের ' + amtBn + ' টাকা পাওনা পরিশোধ হয়েছে' + (tx.item && tx.item !== 'বাকি পরিশোধ' ? ' (' + qtyPhrase + tx.item + ')' : '') + '। বাকি থেকে minus হয়েছে, ক্যাশ আউট হিসেবে লেখা হয়েছে।';
         }
         if (tx.type === 'mfs_sale') {
           return tx.customer + ' ' + getMethodBn(tx.method) + ' ' + amtBn + ' টাকা পেমেন্ট দিলো। ডিজিটাল লেজারে যুক্ত হয়েছে।';
@@ -1757,18 +1759,41 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
         }
       }
 
+      // Bangla number words -> digits: এক..নিরানব্বই, শত/শো, হাজার (e.g. বিশ কেজি, পাঁচশো টাকা, এক হাজার পাঁচশো)
+      function convertBnNumberWords(text) {
+        const ones = { 'শূন্য':0,'এক':1,'দুই':2,'তিন':3,'চার':4,'পাঁচ':5,'ছয়':6,'সাত':7,'আট':8,'নয়':9,'দশ':10,'এগারো':11,'বারো':12,'তেরো':13,'চৌদ্দ':14,'পনেরো':15,'ষোল':16,'সতেরো':17,'আঠারো':18,'উনিশ':19,'বিশ':20,'একুশ':21,'বাইশ':22,'তেইশ':23,'চব্বিশ':24,'পঁচিশ':25,'ছাব্বিশ':26,'সাতাশ':27,'আটাশ':28,'ঊনত্রিশ':29,'ত্রিশ':30,'একত্রিশ':31,'বত্রিশ':32,'তেত্রিশ':33,'চৌত্রিশ':34,'পঁয়ত্রিশ':35,'ছত্রিশ':36,'সাঁইত্রিশ':37,'আটত্রিশ':38,'ঊনচল্লিশ':39,'চল্লিশ':40,'একচল্লিশ':41,'বিয়াল্লিশ':42,'তেতাল্লিশ':43,'চুয়াল্লিশ':44,'পঁয়তাল্লিশ':45,'ছেচল্লিশ':46,'সাতচল্লিশ':47,'আটচল্লিশ':48,'ঊনপঞ্চাশ':49,'পঞ্চাশ':50,'একান্ন':51,'বাহান্ন':52,'তিপ্পান্ন':53,'চুয়ান্ন':54,'পঞ্চান্ন':55,'ছাপ্পান্ন':56,'সাতান্ন':57,'আটান্ন':58,'ঊনষাট':59,'ষাট':60,'একষট্টি':61,'বাষট্টি':62,'তেষট্টি':63,'চৌষট্টি':64,'পঁয়ষট্টি':65,'ছেষট্টি':66,'সাতষট্টি':67,'আটষট্টি':68,'ঊনসত্তর':69,'সত্তর':70,'একাত্তর':71,'বাহাত্তর':72,'তিয়াত্তর':73,'চুয়াত্তর':74,'পঁচাত্তর':75,'ছিয়াত্তর':76,'সাতাত্তর':77,'আটাত্তর':78,'ঊনআশি':79,'আশি':80,'একাশি':81,'বিরাশি':82,'তিরাশি':83,'চুরাশি':84,'পঁচাশি':85,'ছিয়াশি':86,'সাতাশি':87,'আটাশি':88,'ঊননব্বই':89,'নব্বই':90,'একানব্বই':91,'বিরানব্বই':92,'তিরানব্বই':93,'চুরানব্বই':94,'পঁচানব্বই':95,'ছিয়ানব্বই':96,'সাতানব্বই':97,'আটানব্বই':98,'নিরানব্বই':99,
+          'একশো':100,'একশ':100,'দুইশো':200,'দুইশ':200,'তিনশো':300,'তিনশ':300,'চারশো':400,'চারশ':400,'পাঁচশো':500,'পাঁচশ':500,'ছয়শো':600,'ছয়শ':600,'সাতশো':700,'সাতশ':700,'আটশো':800,'আটশ':800,'নয়শো':900,'নয়শ':900,'দেড়':1.5,'আড়াই':2.5 };
+        const tokens = String(text).split(/\s+/);
+        const out = [];
+        let total = 0, current = 0, inNum = false;
+        function flush() { if (inNum) { out.push(String(total + current)); total = 0; current = 0; inNum = false; } }
+        tokens.forEach(function (tok) {
+          const clean = tok.replace(/[।,.!?]+$/, '');
+          if (Object.prototype.hasOwnProperty.call(ones, clean)) { current += ones[clean]; inNum = true; }
+          else if (clean === 'শত' || clean === 'শো' || clean === 'শ') { current = (current || 1) * 100; total += current; current = 0; inNum = true; }
+          else if (clean === 'হাজার') { total += (current || 1) * 1000; current = 0; inNum = true; }
+          else if (clean === 'লক্ষ' || clean === 'লাখ') { total += (current || 1) * 100000; current = 0; inNum = true; }
+          else { flush(); out.push(tok); }
+        });
+        flush();
+        return out.join(' ');
+      }
+
       function parseBengaliCommandLocal(rawText) {
         const t0 = performance.now();
-        const normalized = fromBnDigits(rawText).trim();
+        const normalized = convertBnNumberWords(fromBnDigits(String(rawText).replace(/\u09af\u09bc/g, '\u09df').replace(/\u09a1\u09bc/g, '\u09dc').replace(/\u09a2\u09bc/g, '\u09dd'))).trim();
         const lower = normalized.toLowerCase();
 
         // Extract quantity first so we don't confuse qty with amount
         let qty = 1;
         let qtyNum = null;
-        const qtyMatch = normalized.match(/(\d+)\s*(?:কেজি|লিটার|পিস|প্যাকেট|ডজন|বস্তা|kg|kgs|liter|litre|ltr|pcs|piece|packet|pkt|dozen|bosta)/i);
+        let unit = '';
+        const unitMap = { 'kg':'কেজি','kgs':'কেজি','gram':'গ্রাম','grams':'গ্রাম','liter':'লিটার','litre':'লিটার','ltr':'লিটার','pcs':'পিস','piece':'পিস','packet':'প্যাকেট','pkt':'প্যাকেট','dozen':'ডজন','bosta':'বস্তা' };
+        const qtyMatch = normalized.match(/(\d+(?:\.\d+)?)\s*(কেজি|গ্রাম|লিটার|পিস|প্যাকেট|ডজন|বস্তা|kg|kgs|gram|grams|liter|litre|ltr|pcs|piece|packet|pkt|dozen|bosta)/i);
         if (qtyMatch) {
-          qty = Math.max(1, parseInt(qtyMatch[1], 10));
+          qty = Math.max(0.01, parseFloat(qtyMatch[1]));
           qtyNum = qty;
+          unit = unitMap[qtyMatch[2].toLowerCase()] || qtyMatch[2];
         }
 
         // Extract amount (handles Bangla + Banglish + typos like "tarkar", "tkar", "tk", "takar")
@@ -1799,12 +1824,12 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
         const isBkash = /(বিকাশ|বিকাশে|bkash|bikash)/i.test(lower);
         const isNagadMfs = /(nagad\s*(?:payment|e|app|dil|dilo|pathalo)|নগদ\s*অ্যাপ|নগদে\s*পেমেন্ট|নগদে\s*পাঠাল|নগদে\s*দিল|নগদ\s*পেমেন্ট|nagad\b(?!\s*bikri))/i.test(lower);
         const isBakiWord = /(বাকি|ধার|baki|baaki|due|credit|dhar)/i.test(lower);
-        const isPayWord = /(পরিশোধ|দিয়েছে|জমা|আদায়|শোধ|paid|return|collect|shodh|porishodh|joma|aday|dilo|dise|diyeche|payment)/i.test(lower);
+        const isPayWord = /(পরিশোধ|দিয়েছে|দিয়েছে|জমা|আদায়|আদায়|শোধ|paid|return|collect|shodh|porishodh|joma|aday|dilo|dise|diyeche|payment)/i.test(lower);
         const isTakeWord = /(নিল|নিয়েছে|নিসে|nilo|nise|niyeche|took|taken)/i.test(lower);
         // Direct ledger commands: "করিমের ২০০ টাকা add করো" / "Karim 200 taka add"
         const isAddWord = /(\badd\b|যোগ\s*কর|যোগ\s*দাও|এড\s*কর|অ্যাড\s*কর|add\s*koro|add\s*koren|jog\s*koro)/i.test(lower);
         // Settle commands: delete / cash out / পাওনা পরিশোধ / শোধ / আদায়
-        const isSettleWord = /(\bdelete\b|মুছে\s*(?:দাও|ফেল|দিন)|cash\s*-?\s*out|ক্যাশ\s*আউট|পাওনা\s*(?:পরিশোধ|শোধ)|পরিশোধ\s*কর|শোধ\s*কর|আদায়\s*কর|settle|clear\s*(?:the\s*)?due|due\s*(?:paid|clear|delete))/i.test(lower);
+        const isSettleWord = /(\bdelete\b|মুছে\s*(?:দাও|ফেল|দিন)|cash\s*-?\s*out|ক্যাশ\s*আউট|পাওনা\s*(?:পরিশোধ|শোধ)|টাকা\s*পরিশোধ|পরিশোধ\s*(?:করে\s*)?(?:দিয়েছে|দিয়েছে|দিল|করল|করেছে|হয়েছে|কর|করো)|শোধ\s*কর|আদায়\s*কর|আদায়\s*কর|settle|clear\s*(?:the\s*)?due|due\s*(?:paid|clear|delete))/i.test(lower);
         let voiceAction = null;
 
         if (isSettleWord && !isTakeWord) {
@@ -1877,6 +1902,17 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           }
         }
 
+        if (!matchedItem && type !== 'baki_collection') {
+          // Product phrase between quantity+unit and amount: "20 কেজি পেঁয়াজ 500 টাকা বাকি"
+          let prodMatch = normalized.match(/\d+(?:\.\d+)?\s*(?:কেজি|গ্রাম|লিটার|পিস|প্যাকেট|ডজন|বস্তা|kg|gram|liter|litre|pcs|dozen)\s+(.+?)\s+\d+(?:\.\d+)?\s*(?:টাকা|টাকার|taka|tk)/i);
+          if (!prodMatch) prodMatch = normalized.match(/(?:এর|য়ের)\s+(.+?)\s+\d+(?:\.\d+)?\s*(?:টাকা|টাকার|taka|tk)/i);
+          if (prodMatch) {
+            const prod = prodMatch[1].replace(/(বাকি|নগদ|বিক্রি|নিলো|নিল|আছে|কিনলাম).*$/, '').trim();
+            if (prod && prod.length <= 40 && !/^(টাকা|বাকি)$/.test(prod)) itemLabel = prod;
+          }
+        }
+        if (matchedItem && !unit) unit = matchedItem.unit || '';
+
         const latencyMs = Math.max(68, Math.round(performance.now() - t0 + 82));
         return {
           intent_mode: 'transaction',
@@ -1886,6 +1922,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           item: itemLabel,
           matchedInventoryId: matchedItem ? matchedItem.id : null,
           qty: qty,
+          unit: unit,
           amount: Math.max(1, Math.round(amount)),
           method: method,
           voiceAction: voiceAction,
@@ -1970,7 +2007,8 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
               customer: normalizeCustomerName(parsed.customer || localFallback.customer),
               item: matchedInv ? matchedInv.name : finalItem,
               matchedInventoryId: matchedInv ? matchedInv.id : localFallback.matchedInventoryId,
-              qty: Math.max(1, Number(parsed.qty) || localFallback.qty),
+              qty: Math.max(0.01, Number(parsed.qty) || localFallback.qty),
+              unit: parsed.unit || localFallback.unit || '',
               amount: Math.max(1, Number(parsed.amount) || localFallback.amount),
               method: parsed.method || localFallback.method,
               ai_reply_bn: parsed.ai_reply_bn || '',
@@ -2001,6 +2039,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           customer: parsed.customer,
           item: parsed.item,
           qty: parsed.qty || 1,
+          unit: parsed.unit || '',
           amount: parsed.amount,
           method: parsed.method || 'Cash',
           hash: hash
@@ -2012,13 +2051,19 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
         if (parsed.matchedInventoryId) {
           const inv = state.inventory.find(function (i) { return i.id === parsed.matchedInventoryId; });
           if (inv) {
+            let deductQty = tx.qty;
+            if (tx.unit === 'গ্রাম' && inv.unit === 'কেজি') deductQty = tx.qty / 1000;
+            else if (tx.unit === 'কেজি' && inv.unit === 'গ্রাম') deductQty = tx.qty * 1000;
+            else if (tx.unit === 'পিস' && inv.unit === 'ডজন') deductQty = tx.qty / 12;
+            else if (tx.unit === 'ডজন' && inv.unit === 'পিস') deductQty = tx.qty * 12;
+            if (!tx.unit) tx.unit = inv.unit;
             if (tx.type === 'expense') {
-              inv.stock += tx.qty;
-              stockMsg = inv.name + ' +' + tx.qty + ' ' + inv.unit + ' যোগ হয়েছে';
+              inv.stock += deductQty;
+              stockMsg = inv.name + ' +' + tx.qty + ' ' + tx.unit + ' যোগ হয়েছে';
             } else if (tx.type === 'cash_sale' || tx.type === 'baki_sale' || tx.type === 'mfs_sale') {
-              inv.stock = Math.max(0, inv.stock - tx.qty);
-              inv.monthlySold += tx.qty;
-              stockMsg = inv.name + ' -' + tx.qty + ' ' + inv.unit + ' স্টক কমেছে';
+              inv.stock = Math.max(0, inv.stock - deductQty);
+              inv.monthlySold += deductQty;
+              stockMsg = inv.name + ' -' + tx.qty + ' ' + tx.unit + ' স্টক কমেছে';
             }
           }
         }
@@ -2041,6 +2086,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           customer: tx.customer,
           item: tx.item,
           qty: tx.qty,
+          unit: tx.unit || '',
           amount_bdt: tx.amount,
           method: tx.method,
           audit_hash: tx.hash,
@@ -2069,7 +2115,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
 
       function renderDashboard(metrics) {
         document.getElementById('kpiTotalSales').textContent = formatTk(metrics.totalSales);
-        document.getElementById('kpiSalesMeta').textContent = 'নগদ: ' + formatTk(metrics.totalCashSales) + ' • MFS: ' + formatTk(metrics.totalMfsSales) + ' • আদায়: ' + formatTk(metrics.totalBakiCollected);
+        document.getElementById('kpiSalesMeta').textContent = 'নগদ: ' + formatTk(metrics.totalCashSales) + ' • MFS: ' + formatTk(metrics.totalMfsSales) + ' • বাকি আদায়: -' + formatTk(metrics.totalBakiCollected);
         document.getElementById('kpiTotalBaki').textContent = formatTk(metrics.outstandingBaki);
         document.getElementById('kpiBakiMeta').textContent = 'আদায়ের হার: ' + toBnDigits(metrics.pillars[0].score) + '%';
         document.getElementById('kpiNetCash').textContent = formatTk(metrics.netCashflow);
@@ -2083,12 +2129,12 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
         const recentEl = document.getElementById('recentTransactionsList');
         recentEl.innerHTML = state.transactions.slice(0, 6).map(function (tx) {
           const badge = getTypeBadge(tx.type);
-          const sign = tx.type === 'expense' ? '-' : '+';
-          const amtColor = tx.type === 'expense' ? 'text-rose-600' : tx.type === 'baki_sale' ? 'text-amber-700' : 'text-emerald-700';
+          const sign = (tx.type === 'expense' || tx.type === 'baki_collection') ? '-' : '+';
+          const amtColor = (tx.type === 'expense' || tx.type === 'baki_collection') ? 'text-rose-600' : tx.type === 'baki_sale' ? 'text-amber-700' : 'text-emerald-700';
           return '<div class="p-3 rounded-xl border border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2">' +
             '<div class="min-w-0">' +
             '<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold ' + badge.cls + '">' + badge.text + '</span><span class="text-xs font-bold text-slate-800 truncate">' + tx.customer + '</span></div>' +
-            '<p class="text-[11px] text-slate-500 mt-0.5 truncate">' + tx.item + ' • ' + formatDate(tx.ts) + '</p>' +
+            '<p class="text-[11px] text-slate-500 mt-0.5 truncate">' + tx.item + (tx.unit && tx.qty ? ' (' + toBnDigits(tx.qty) + ' ' + tx.unit + ')' : '') + ' • ' + formatDate(tx.ts) + '</p>' +
             '</div>' +
             '<span class="text-sm font-extrabold shrink-0 ' + amtColor + '">' + sign + formatTk(tx.amount) + '</span>' +
             '</div>';
@@ -2161,8 +2207,8 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
             '<td class="py-3 px-3 text-xs text-slate-500 whitespace-nowrap">' + formatDate(tx.ts) + '</td>' +
             '<td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold ' + badge.cls + '">' + badge.text + '</span></td>' +
             '<td class="py-3 px-3 font-semibold text-slate-800">' + tx.customer + ' <span class="text-[11px] text-slate-400">(' + tx.method + ')</span></td>' +
-            '<td class="py-3 px-3 text-slate-600">' + tx.item + ' (' + toBnDigits(tx.qty) + ')</td>' +
-            '<td class="py-3 px-3 text-right font-bold text-slate-900 whitespace-nowrap">' + formatTk(tx.amount) + '</td>' +
+            '<td class="py-3 px-3 text-slate-600">' + tx.item + ' (' + toBnDigits(tx.qty) + (tx.unit ? ' ' + tx.unit : '') + ')</td>' +
+            '<td class="py-3 px-3 text-right font-bold whitespace-nowrap ' + ((tx.type === 'expense' || tx.type === 'baki_collection') ? 'text-rose-600' : 'text-slate-900') + '">' + ((tx.type === 'expense' || tx.type === 'baki_collection') ? '-' : '+') + formatTk(tx.amount) + '</td>' +
             '<td class="py-3 px-3 font-mono text-[11px] text-emerald-700">#' + tx.hash + '</td>' +
             '<td class="py-3 px-3 text-right no-print"><button type="button" data-del-tx="' + tx.id + '" class="text-xs text-rose-600 hover:underline font-medium">মুছুন</button></td>' +
             '</tr>';
@@ -2174,7 +2220,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           const c = metrics.customers[name];
           const due = Math.max(0, c.given - c.collected);
           const rate = c.given > 0 ? Math.round((c.collected / c.given) * 100) : 100;
-          return { name: name, given: c.given, collected: c.collected, due: due, rate: rate, lastTs: c.lastTs };
+          return { name: name, given: c.given, collected: c.collected, due: due, rate: rate, lastTs: c.lastTs, items: c.items || [] };
         }).sort(function (a, b) { return b.due - a.due; });
 
         document.getElementById('bakiCustomerCount').textContent = toBnDigits(entries.length) + (state.lang === 'en' ? ' customers' : ' জন');
@@ -2198,6 +2244,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
             '<div>' +
             '<div class="baki-card-top"><h4 class="baki-name">' + c.name + '</h4>' + statusBadge + '</div>' +
             '<p class="baki-meta">' + (en ? 'Total baki: ' : 'মোট বাকি: ') + formatTk(c.given) + ' • ' + (en ? 'Collected: ' : 'আদায়: ') + formatTk(c.collected) + '</p>' +
+            (c.items.length ? '<p class="baki-meta">' + c.items.slice(-3).map(function (it) { return it.item + (it.unit ? ' ' + toBnDigits(it.qty) + ' ' + it.unit : '') + ' — ' + formatTk(it.amount); }).join(' • ') + '</p>' : '') +
             '<p class="baki-due' + (c.due === 0 ? ' paid' : '') + '">' + (en ? 'Due: ' : 'বাকি পাওনা: ') + formatTk(c.due) + '</p>' +
             '</div>' +
             '<div class="baki-actions">' +
