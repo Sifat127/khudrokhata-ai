@@ -461,6 +461,33 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
 #loanOffersGrid>div{border-top:4px solid #f59e0b!important}
 #bakiCustomerGrid>div{border-left:5px solid #f59e0b!important}
 @media(max-width:767px){.page-hero{padding:16px}.page-hero h2{font-size:24px}.page-hero .ph-icon{width:46px;height:46px;flex-basis:46px}}
+/* Inventory product cards */
+.inv-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.inv-sum{padding:14px 18px;border-radius:16px;border:1px solid rgba(110,231,183,.28);background:linear-gradient(155deg,rgba(7,52,39,.72),rgba(3,30,22,.66));backdrop-filter:blur(16px) saturate(150%)}
+.inv-sum .v{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;color:#fff;line-height:1.15}
+.inv-sum .l{font-size:12px;color:rgba(167,243,208,.85);font-weight:600;letter-spacing:.02em}
+.inv-sum.warn{border-color:rgba(251,191,36,.5)} .inv-sum.warn .v{color:#fbbf24}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.inv-card{position:relative;padding:18px;border-radius:18px;border:1px solid rgba(110,231,183,.26);background:linear-gradient(160deg,rgba(8,58,43,.82),rgba(3,32,23,.78));backdrop-filter:blur(16px) saturate(150%);box-shadow:0 14px 34px rgba(0,0,0,.32);display:flex;flex-direction:column;gap:12px}
+.inv-card.low{border-color:rgba(251,191,36,.55)}
+.inv-top{display:flex;align-items:flex-start;gap:12px}
+.inv-ic{width:48px;height:48px;flex:0 0 48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(16,185,129,.18);border:1px solid rgba(110,231,183,.4);color:#6ee7b7}
+.inv-card.low .inv-ic{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.5);color:#fcd34d}
+.inv-name{font-size:17px;font-weight:700;color:#fff;line-height:1.25}
+.inv-cat{font-size:12px;color:rgba(167,243,208,.85);font-weight:600;margin-top:2px}
+.inv-badge{margin-left:auto;flex:0 0 auto;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(110,231,183,.45)}
+.inv-badge.low{background:rgba(251,191,36,.18);color:#fcd34d;border-color:rgba(251,191,36,.55)}
+.inv-price{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;color:#fff;line-height:1.1}
+.inv-price small{font-family:Inter,'Hind Siliguri',sans-serif;font-size:12.5px;font-weight:600;color:rgba(167,243,208,.9)}
+.inv-rows{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+.inv-rows .l{font-size:11px;color:rgba(255,255,255,.72);font-weight:600;line-height:1.3}
+.inv-rows .v{font-size:15px;font-weight:700;color:#fff;margin-top:2px;white-space:nowrap}
+.inv-rows .v.lowv{color:#fcd34d}
+.inv-restock{margin-top:auto;width:100%;padding:10px;border:0;border-radius:12px;background:#059669;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
+.inv-restock:hover{background:#047857}
+@media(max-width:767px){.inv-grid{grid-template-columns:1fr 1fr;gap:10px}.inv-card{padding:14px}.inv-name{font-size:15px}.inv-price{font-size:20px}.inv-rows{grid-template-columns:1fr 1fr}.inv-sum .v{font-size:20px}.inv-ic{width:42px;height:42px;flex-basis:42px}}
+@media(max-width:420px){.inv-grid{grid-template-columns:1fr}}
+
 /* Inventory: product cards instead of table rows */
 #tab-inventory table thead{display:none}
 #inventoryTableBody{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:16px}
@@ -820,24 +847,8 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           <div id="lowStockText"></div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
-                  <th class="py-3 px-4">পণ্যের নাম</th>
-                  <th class="py-3 px-4">ক্যাটাগরি</th>
-                  <th class="py-3 px-4 text-right">একক মূল্য (৳)</th>
-                  <th class="py-3 px-4 text-right">বর্তমান স্টক</th>
-                  <th class="py-3 px-4 text-right">মাসিক বিক্রি</th>
-                  <th class="py-3 px-4">স্ট্যাটাস</th>
-                  <th class="py-3 px-4 text-right">দ্রুত স্টক যোগ</th>
-                </tr>
-              </thead>
-              <tbody id="inventoryTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
+        <div id="invSummary" class="inv-summary"></div>
+        <div id="inventoryGrid" class="inv-grid"></div>
       </section>
 
       <!-- ==================== TAB 5: ALTERNATIVE CREDIT SCORING (XAI) ==================== -->
@@ -1024,19 +1035,29 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
               <h3 class="text-base font-bold text-slate-900 mb-1">বিকাশ ও নগদ মার্চেন্ট অটো-সিঙ্ক</h3>
               <p class="text-xs text-slate-500 mb-4">MFS পেমেন্ট রিসিভ হলেই স্বয়ংক্রিয়ভাবে লেজারে যুক্ত হয় ও ক্রেডিট স্কোর বাড়ে</p>
               <div class="space-y-3">
-                <div class="p-3.5 rounded-xl border border-pink-200 bg-pink-50/70 flex items-center justify-between">
+                <div class="p-3.5 rounded-xl border border-pink-200 bg-pink-50/70 flex items-center justify-between" style="gap:12px;flex-wrap:wrap">
                   <div>
-                    <p class="text-sm font-bold text-pink-700">bKash Merchant Webhook</p>
-                    <p class="text-xs text-pink-900/70">017XX-XXXXXX • Connected</p>
+                    <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:6px 12px 6px 8px;box-shadow:0 4px 14px rgba(226,19,110,.25)">
+                      <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#E2136E"/><path d="M10 30c7-1 12-5 15-12 1 5 4 8 9 9-5 5-12 7-19 6-2 0-4-1-5-3z" fill="#fff"/><path d="M14 35c6 1 13-1 18-6-4 6-11 9-18 8z" fill="#FFC2DA"/><circle cx="31" cy="15" r="2.6" fill="#fff"/></svg>
+                      <span style="font-size:19px;font-weight:800;color:#E2136E;letter-spacing:-.02em">bKash</span>
+                    </span>
+                    <p class="text-sm font-bold text-pink-700" style="margin-top:8px">bKash Merchant</p>
+                    <p class="text-xs text-pink-900/70">Merchant No. 01712-345678 • Connected</p>
+                    <p style="font-size:10.5px;color:#9d174d;opacity:.75;margin-top:2px">Demo merchant number · ডেমো নম্বর</p>
                   </div>
                   <button id="simBkashBtn" type="button" class="px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold transition">
                     + ৳৮৫০ টেস্ট পেমেন্ট
                   </button>
                 </div>
-                <div class="p-3.5 rounded-xl border border-orange-200 bg-orange-50/70 flex items-center justify-between">
+                <div class="p-3.5 rounded-xl border border-orange-200 bg-orange-50/70 flex items-center justify-between" style="gap:12px;flex-wrap:wrap">
                   <div>
-                    <p class="text-sm font-bold text-orange-700">Nagad Uddokta API</p>
-                    <p class="text-xs text-orange-900/70">018XX-XXXXXX • Connected</p>
+                    <span style="display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:6px 12px 6px 8px;box-shadow:0 4px 14px rgba(238,64,35,.25)">
+                      <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ngd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6921E"/><stop offset="1" stop-color="#EE4023"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="url(#ngd)"/><circle cx="24" cy="21" r="7" fill="#fff"/><path d="M8 36c5-4 11-6 16-6s11 2 16 6c-5 3-11 4-16 4s-11-1-16-4z" fill="#fff" opacity=".92"/></svg>
+                      <span style="font-size:19px;font-weight:800;color:#EE4023;letter-spacing:-.02em">Nagad</span>
+                    </span>
+                    <p class="text-sm font-bold text-orange-700" style="margin-top:8px">Nagad Merchant</p>
+                    <p class="text-xs text-orange-900/70">Merchant No. 01819-876543 • Connected</p>
+                    <p style="font-size:10.5px;color:#9a3412;opacity:.75;margin-top:2px">Demo merchant number · ডেমো নম্বর</p>
                   </div>
                   <button id="simNagadBtn" type="button" class="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold transition">
                     + ৳৬২০ টেস্ট পেমেন্ট
@@ -1071,7 +1092,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
             <div><label style="font-size:13px;color:#a7f3d0">Location / Address · ঠিকানা</label><input id="pfAddress" style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
               <div><label style="font-size:13px;color:#a7f3d0">Phone · ফোন</label><input id="pfPhone" type="tel" required style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
-              <div><label style="font-size:13px;color:#a7f3d0">Gmail (optional)</label><input id="pfGmail" type="email" style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
+              <div><label style="font-size:13px;color:#a7f3d0">Gmail (optional) · জিমেইল (ঐচ্ছিক)</label><input id="pfGmail" type="email" style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
             </div>
             <div><label style="font-size:13px;color:#a7f3d0">Bank Details (optional) · ব্যাংক তথ্য</label><input id="pfBank" placeholder="Bank name, account no." style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
             <div id="pfMsg" style="font-size:14px;min-height:20px"></div>
@@ -2325,31 +2346,62 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
         }).join('');
       }
 
+      function invIcon(item) {
+        const c = (item.category || '') + ' ' + (item.name || '');
+        const paths = {
+          grain: '<path d="M12 22V8"/><path d="M12 8C12 5 10 3 7 2c0 3 2 5 5 6zM12 8c0-3 2-5 5-6 0 3-2 5-5 6zM12 14c0-3-2-5-5-6 0 3 2 5 5 6zM12 14c0-3 2-5 5-6 0 3-2 5-5 6z"/>',
+          oil: '<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>',
+          spice: '<path d="M5 19c8 1 14-5 15-14-9 1-15 7-14 14z"/><path d="M5 19c2-5 6-9 11-11"/>',
+          veg: '<path d="M15 4c2-1 4-1 5 0-1 2-3 3-5 3"/><path d="M15 7c2 2 2 5 0 7l-8 7c-1 1-3 0-2-2l7-10c1-1 2-2 3-2z"/><path d="M9 13l3 3M12 10l2 2"/>',
+          egg: '<path d="M12 3c3 0 6 5.2 6 10a6 6 0 1 1-12 0c0-4.8 3-10 6-10z"/><circle cx="12" cy="14" r="2.4"/>',
+          drink: '<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v2M12 3v2"/>',
+          basket: '<path d="M5 9l3-5M19 9l-3-5M3 9h18l-1.6 9a2 2 0 0 1-2 1.6H6.6a2 2 0 0 1-2-1.6z"/><path d="M9 13v4M15 13v4"/>',
+          box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>'
+        };
+        let key = 'box';
+        if (/খাদ্যশস্য|চাল|ডাল|আটা|grain|rice|dal|flour/i.test(c)) key = 'grain';
+        else if (/তেল|oil/i.test(c)) key = 'oil';
+        else if (/মসলা|পেঁয়াজ|পেঁয়াজ|spice|onion/i.test(c)) key = 'spice';
+        else if (/সবজি|আলু|vegetable|potato/i.test(c)) key = 'veg';
+        else if (/ডিম|egg/i.test(c)) key = 'egg';
+        else if (/পানীয়|পানীয়|চা|tea|drink/i.test(c)) key = 'drink';
+        else if (/নিত্যপণ্য|চিনি|essential|sugar/i.test(c)) key = 'basket';
+        return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[key] + '</svg>';
+      }
       function renderInventorySection() {
-        const tbody = document.getElementById('inventoryTableBody');
+        const grid = document.getElementById('inventoryGrid');
+        if (!grid) return;
+        const esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (ch) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); };
         const lowItems = state.inventory.filter(function (i) { return i.stock <= i.reorder; });
         const banner = document.getElementById('lowStockBanner');
         if (lowItems.length) {
           banner.classList.remove('hidden');
-          document.getElementById('lowStockText').innerHTML = '<strong>স্টক সতর্কতা:</strong> ' + lowItems.map(function (i) { return i.name + ' (' + toBnDigits(i.stock) + ' ' + i.unit + ')'; }).join(', ') + ' — দ্রুত রিস্টক করুন।';
+          document.getElementById('lowStockText').innerHTML = '<strong>স্টক সতর্কতা:</strong> ' + lowItems.map(function (i) { return esc(i.name) + ' (' + toBnDigits(i.stock) + ' ' + esc(i.unit) + ')'; }).join(', ') + ' — দ্রুত রিস্টক করুন।';
         } else {
           banner.classList.add('hidden');
         }
-
-        tbody.innerHTML = state.inventory.map(function (item) {
+        const totalValue = state.inventory.reduce(function (a, i) { return a + (Number(i.stock) || 0) * (Number(i.price) || 0); }, 0);
+        const sum = document.getElementById('invSummary');
+        if (sum) sum.innerHTML =
+          '<div class="inv-sum"><div class="v">' + toBnDigits(state.inventory.length) + '</div><div class="l">Products · পণ্য</div></div>' +
+          '<div class="inv-sum"><div class="v">' + formatTk(totalValue) + '</div><div class="l">Total stock value · মোট স্টকের মূল্য</div></div>' +
+          '<div class="inv-sum' + (lowItems.length ? ' warn' : '') + '"><div class="v">' + toBnDigits(lowItems.length) + '</div><div class="l">Low stock · স্টক কম</div></div>';
+        grid.innerHTML = state.inventory.map(function (item) {
           const isLow = item.stock <= item.reorder;
           const badge = isLow
-            ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">স্টক কম</span>'
-            : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">পর্যাপ্ত</span>';
-          return '<tr class="hover:bg-slate-50/80">' +
-            '<td class="py-3 px-4 font-bold text-slate-900">' + item.name + '</td>' +
-            '<td class="py-3 px-4 text-xs text-slate-500">' + item.category + '</td>' +
-            '<td class="py-3 px-4 text-right font-semibold">' + formatTk(item.price) + '/' + item.unit + '</td>' +
-            '<td class="py-3 px-4 text-right font-bold ' + (isLow ? 'text-rose-600' : 'text-slate-900') + '">' + toBnDigits(item.stock) + ' ' + item.unit + '</td>' +
-            '<td class="py-3 px-4 text-right text-slate-600">' + toBnDigits(item.monthlySold) + ' ' + item.unit + '</td>' +
-            '<td class="py-3 px-4">' + badge + '</td>' +
-            '<td class="py-3 px-4 text-right"><button type="button" data-restock-id="' + item.id + '" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-emerald-700 text-white text-xs font-semibold transition">+ ১০ ' + item.unit + '</button></td>' +
-            '</tr>';
+            ? '<span class="inv-badge low">Low stock · স্টক কম</span>'
+            : '<span class="inv-badge">Good stock · পর্যাপ্ত</span>';
+          return '<div class="inv-card' + (isLow ? ' low' : '') + '">' +
+            '<div class="inv-top"><div class="inv-ic">' + invIcon(item) + '</div>' +
+            '<div><div class="inv-name">' + esc(item.name) + '</div><div class="inv-cat">' + esc(item.category) + '</div></div>' + badge + '</div>' +
+            '<div class="inv-price">' + formatTk(item.price) + ' <small>/ ' + esc(item.unit) + '</small></div>' +
+            '<div class="inv-rows">' +
+              '<div><div class="l">In stock · স্টক</div><div class="v' + (isLow ? ' lowv' : '') + '">' + toBnDigits(item.stock) + ' ' + esc(item.unit) + '</div></div>' +
+              '<div><div class="l">Sold / month · মাসিক বিক্রি</div><div class="v">' + toBnDigits(item.monthlySold) + ' ' + esc(item.unit) + '</div></div>' +
+              '<div><div class="l">Stock value · স্টকের মূল্য</div><div class="v">' + formatTk((Number(item.stock) || 0) * (Number(item.price) || 0)) + '</div></div>' +
+            '</div>' +
+            '<button type="button" data-restock-id="' + esc(item.id) + '" class="inv-restock"><span>Restock · স্টক যোগ</span> +' + toBnDigits(10) + ' ' + esc(item.unit) + '</button>' +
+            '</div>';
         }).join('');
       }
 
@@ -2983,7 +3035,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
  <button type="button" data-btab="ledger"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21zM9 8h6M9 12h6"/></svg><span data-blabel="ledger">খাতা</span></button>
  <button type="button" id="bottomMic" aria-label="Speak"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3zm7-3a7 7 0 01-14 0M12 19v3"/></svg></button>
  <button type="button" data-btab="baki"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path stroke-linecap="round" d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M16 5a3.5 3.5 0 010 7M21 20c0-2.6-1.7-4.2-4-4.8"/></svg><span data-blabel="baki">বাকি</span></button>
- <button type="button" data-btab="profile"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path stroke-linecap="round" d="M4 20c0-3.5 3.6-5.5 8-5.5s8 2 8 5.5"/></svg><span>Profile</span></button>
+ <button type="button" data-btab="profile"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path stroke-linecap="round" d="M4 20c0-3.5 3.6-5.5 8-5.5s8 2 8 5.5"/></svg><span data-blabel="profile">প্রোফাইল</span></button>
  <button type="button" id="moreBtn"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span data-blabel="more">আরও</span></button>
 </nav>
 <div id="moreSheet" class="no-print">
@@ -3065,7 +3117,23 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
 'বিকাশ মার্চেন্ট ওয়ালেট (তাৎক্ষণিক)':'bKash merchant wallet (instant)','নগদ উদ্যোক্তা অ্যাকাউন্ট (তাৎক্ষণিক)':'Nagad entrepreneur account (instant)','ব্যাংক অ্যাকাউন্ট (BEFTN)':'Bank account (BEFTN)',
 'ক্রেডিট পাসপোর্টসহ আবেদন করুন':'Apply with credit passport','হোম':'Home','খাতা':'Ledger','বাকি':'Baki','আরও':'More',
 'ইনভেন্টরি ও স্টক':'Inventory & Stock','ক্রেডিট স্কোর':'Credit Score','লোন ও MFS':'Loans & MFS','সেটিংস':'Settings',
-'বাকি দিলাম':'Give baki','মুছুন':'Delete','আবেদন করুন →':'Apply →','আবেদন করুন':'Apply','আদায় পেলাম':'Collected','স্টক':'Stock','Gemini Live API চালু':'Voice is on'
+'বাকি দিলাম':'Give baki','মুছুন':'Delete','আবেদন করুন →':'Apply →','আবেদন করুন':'Apply','আদায় পেলাম':'Collected','স্টক':'Stock','Gemini Live API চালু':'Voice is on',
+'Profile · প্রোফাইল':'Profile','Products, quantity and low-stock alerts · পণ্য ও স্টক':'Products, quantity and low-stock alerts',
+'Products · পণ্য':'Products','Total stock value · মোট স্টকের মূল্য':'Total stock value','Low stock · স্টক কম':'Low stock',
+'Good stock · পর্যাপ্ত':'Good stock','In stock · স্টক':'In stock','Sold / month · মাসিক বিক্রি':'Sold / month',
+'Stock value · স্টকের মূল্য':'Stock value','Restock · স্টক যোগ':'Restock','Demo merchant number · ডেমো নম্বর':'Demo merchant number',
+'মিনিকেট চাল':'Miniket rice','চিনি':'Sugar','সয়াবিন তেল':'Soybean oil','মসুর ডাল':'Masoor dal','আটা':'Flour','পেঁয়াজ':'Onion','আলু':'Potato','ডিম':'Eggs','চা পাতা':'Tea leaves','খাদ্যশস্য':'Grains','নিত্যপণ্য':'Essentials','ভোজ্যতেল':'Cooking oil','মসলা':'Spices','সবজি':'Vegetables','দৈনিক':'Daily','পানীয়':'Beverages',
+'প্রোফাইল':'Profile','Logout · লগআউট':'Logout',
+'Change Photo · ছবি বদলান':'Change Photo','Your Name · আপনার নাম':'Your Name',
+'Shop Name · দোকানের নাম':'Shop Name','Location / Address · ঠিকানা':'Location / Address',
+'Phone · ফোন':'Phone','Gmail (optional) · জিমেইল (ঐচ্ছিক)':'Gmail (optional)',
+'Bank Details (optional) · ব্যাংক তথ্য':'Bank Details (optional)',
+'Save Changes · সংরক্ষণ করুন':'Save Changes','Log Out · লগআউট':'Log Out',
+'Profile saved ✓ সংরক্ষিত হয়েছে':'Profile saved ✓',
+'Saving… · সংরক্ষণ হচ্ছে…':'Saving…',
+'Photo ready — tap Save Changes. · ছবি তৈরি — Save Changes চাপুন।':'Photo ready — tap Save Changes.',
+'This phone number is already used by another account. · এই ফোন নম্বরটি অন্য অ্যাকাউন্টে ব্যবহার হচ্ছে।':'This phone number is already used by another account.',
+'Could not save. Please try again. · সংরক্ষণ হয়নি। আবার চেষ্টা করুন।':'Could not save. Please try again.'
   };
   var BN={}; Object.keys(EN).forEach(function(k){BN[EN[k]]=k});
   var orig=new WeakMap();
@@ -3085,12 +3153,14 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
       else if(en){ /* dynamic fragments */
         var v=n.nodeValue;
         v=v.replace(/আদায়ের হার:/g,'Recovery rate:').replace(/জামানতবিহীন ঋণ যোগ্যতা:/g,'Collateral-free loan eligibility:')
-           .replace(/নগদ:/g,'Cash:').replace(/মোট খরচ\/ক্রয়:/g,'Total expense/purchase:').replace(/ডজন/g,'dozen').replace(/কেজি/g,'kg').replace(/লিটার/g,'litre').replace(/প্যাকেট/g,'packet').replace(/(?<![\u09A1])জন/g,'customers').replace(/আদায়:/g,'Collection:').replace(/শুনছি\.\.\. \(Listening\)/g,'Listening…');
+           .replace(/নগদ:/g,'Cash:').replace(/মোট খরচ\/ক্রয়:/g,'Total expense/purchase:').replace(/ডজন/g,'dozen').replace(/কেজি/g,'kg').replace(/লিটার/g,'litre').replace(/প্যাকেট/g,'packet').replace(/(?<![\u09A1])জন/g,'customers').replace(/স্টক সতর্কতা:/g,'Low stock alert:').replace(/— দ্রুত রিস্টক করুন।/g,'— please restock soon.').replace(/আদায়:/g,'Collection:').replace(/শুনছি\.\.\. \(Listening\)/g,'Listening…');
         if(v!==n.nodeValue)n.nodeValue=v;
       }
     });
     var ph=document.getElementById('ledgerSearchInput');
     if(ph)ph.placeholder=en?'Search customer, item or note…':'গ্রাহক, পণ্য বা নোট খুঁজুন...';
+    var pb=document.getElementById('pfBank');
+    if(pb)pb.placeholder=en?'Bank name, account no.':'Bank name, account no. · ব্যাংকের নাম, অ্যাকাউন্ট নম্বর';
     var vi=document.getElementById('voiceInputText');
     if(vi)vi.placeholder=en?'Type in Bangla, Banglish or English (e.g. "karim vai 300 takar chini baki nilo")':'বাংলা বা বাংলিশে লিখুন (যেমন: "karim vai 300 takar chini baki nilo" বা "আমার বাকি কত?")';
     var lt=document.getElementById('langToggleBtn');
@@ -3221,7 +3291,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
       var ctx=c.getContext('2d'),m=Math.min(im.width,im.height);
       ctx.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);
       pendingPhoto=c.toDataURL('image/jpeg',0.82);URL.revokeObjectURL(url);fillProfile();
-      var msg=document.getElementById('pfMsg');if(msg){msg.style.color='#6ee7b7';msg.textContent='Photo ready \u2014 tap Save Changes.'}
+      var msg=document.getElementById('pfMsg');if(msg){msg.style.color='#6ee7b7';msg.textContent='Photo ready \u2014 tap Save Changes. \u00b7 \u099b\u09ac\u09bf \u09a4\u09c8\u09b0\u09bf \u2014 Save Changes \u099a\u09be\u09aa\u09c1\u09a8\u0964'}
     };
     im.src=url;
   });
@@ -3236,13 +3306,13 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
       gmail:document.getElementById('pfGmail').value.trim()||null,
       bank_details:document.getElementById('pfBank').value.trim()||null};
     if(pendingPhoto)payload.photo=pendingPhoto;
-    btn.disabled=true;msg.style.color='#a7f3d0';msg.textContent='Saving\u2026';
+    btn.disabled=true;msg.style.color='#a7f3d0';msg.textContent='Saving\u2026 \u00b7 \u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09a3 \u09b9\u099a\u09cd\u099b\u09c7\u2026';
     api('/api/me',{method:'PUT',body:JSON.stringify(payload)})
       .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'error');return d})})
       .then(function(d){user=d.user;pendingPhoto=null;localStorage.setItem(UK,JSON.stringify(user));applyUser();
         msg.style.color='#6ee7b7';msg.textContent='Profile saved \u2713 \u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09bf\u09a4 \u09b9\u09af\u09bc\u09c7\u099b\u09c7';})
       .catch(function(err){msg.style.color='#fca5a5';
-        msg.textContent=/already/.test(err.message)?'This phone number is already used by another account.':'Could not save. Please try again.';})
+        msg.textContent=/already/.test(err.message)?'This phone number is already used by another account. \u00b7 \u098f\u0987 \u09ab\u09cb\u09a8 \u09a8\u09ae\u09cd\u09ac\u09b0\u099f\u09bf \u0985\u09a8\u09cd\u09af \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f\u09c7 \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u09b9\u099a\u09cd\u099b\u09c7\u0964':'Could not save. Please try again. \u00b7 \u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09a3 \u09b9\u09af\u09bc\u09a8\u09bf\u0964 \u0986\u09ac\u09be\u09b0 \u099a\u09c7\u09b7\u09cd\u099f\u09be \u0995\u09b0\u09c1\u09a8\u0964';})
       .finally(function(){btn.disabled=false});
   });
   var pfLogout=document.getElementById('pfLogout');
