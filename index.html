@@ -475,7 +475,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
     <div class="px-4 py-3 border-b border-slate-800/80 bg-slate-800/40">
       <div class="flex items-center justify-between">
         <div>
-          <p id="shopNameDisplay" class="text-sm font-semibold text-white">মা-বাবার দোয়া স্টোর</p>
+          <img id="sidebarAvatar" alt="" style="display:none;width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid rgba(110,231,183,.6);margin-bottom:6px"><p id="shopNameDisplay" class="text-sm font-semibold text-white">মা-বাবার দোয়া স্টোর</p>
           <p class="text-xs text-slate-400">আশুলিয়া বাজার, ঢাকা • MSME</p>
         </div>
         <span id="sidebarScoreBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">762</span>
@@ -507,6 +507,10 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
       <button type="button" data-tab="loans" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span data-i18n="nav_loans">SME লোন ও বিকাশ/নগদ</span>
+      </button>
+      <button type="button" data-tab="profile" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        <span>Profile · প্রোফাইল</span>
       </button>
 
     </nav>
@@ -1012,6 +1016,37 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
         </div>
       </section>
 
+    
+      <section id="tab-profile" class="tab-panel space-y-5">
+        <div style="max-width:640px;margin:0 auto;background:linear-gradient(160deg,rgba(6,60,42,.72),rgba(2,24,17,.82));border:1px solid rgba(110,231,183,.25);border-radius:20px;padding:26px;backdrop-filter:blur(18px);color:#ecfdf5">
+          <div style="text-align:center;margin-bottom:20px">
+            <div style="position:relative;width:104px;height:104px;margin:0 auto">
+              <img id="pfPhoto" alt="Profile photo" style="width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid rgba(110,231,183,.7);background:#064e3b;display:none">
+              <div id="pfInitial" style="width:104px;height:104px;border-radius:50%;background:#059669;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:#fff;border:3px solid rgba(110,231,183,.7)">K</div>
+              <label for="pfPhotoInput" style="position:absolute;right:0;bottom:2px;width:32px;height:32px;border-radius:50%;background:#10b981;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #022c22">
+                <svg width="16" height="16" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              </label>
+              <input id="pfPhotoInput" type="file" accept="image/*" style="display:none">
+            </div>
+            <label for="pfPhotoInput" style="display:inline-block;margin-top:12px;cursor:pointer;color:#6ee7b7;font-weight:600;font-size:14px">Change Photo · ছবি বদলান</label>
+            <h2 id="pfDisplayName" style="font-family:Fraunces,Georgia,serif;font-size:26px;margin:8px 0 2px">Profile</h2>
+            <p id="pfDisplayShop" style="color:#a7f3d0;font-size:14px;margin:0"></p>
+          </div>
+          <form id="pfForm" style="display:grid;gap:14px">
+            <div><label style="font-size:13px;color:#a7f3d0">Your Name · আপনার নাম</label><input id="pfName" required style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
+            <div><label style="font-size:13px;color:#a7f3d0">Shop Name · দোকানের নাম</label><input id="pfShop" style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
+            <div><label style="font-size:13px;color:#a7f3d0">Location / Address · ঠিকানা</label><input id="pfAddress" style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div><label style="font-size:13px;color:#a7f3d0">Phone · ফোন</label><input id="pfPhone" type="tel" required style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
+              <div><label style="font-size:13px;color:#a7f3d0">Gmail (optional)</label><input id="pfGmail" type="email" style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
+            </div>
+            <div><label style="font-size:13px;color:#a7f3d0">Bank Details (optional) · ব্যাংক তথ্য</label><input id="pfBank" placeholder="Bank name, account no." style="width:100%;margin-top:5px;padding:12px;border-radius:12px;border:1px solid rgba(110,231,183,.35);background:rgba(2,32,23,.65);color:#fff"></div>
+            <div id="pfMsg" style="font-size:14px;min-height:20px"></div>
+            <button type="submit" id="pfSave" style="padding:14px;border:0;border-radius:14px;background:#059669;color:#fff;font-weight:700;font-size:16px;cursor:pointer">Save Changes · সংরক্ষণ করুন</button>
+            <button type="button" id="pfLogout" style="padding:12px;border-radius:14px;background:transparent;border:1px solid rgba(248,113,113,.5);color:#fca5a5;font-weight:600;cursor:pointer">Log Out · লগআউট</button>
+          </form>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -1276,7 +1311,8 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
         baki: { bn: 'বাকি খাতা', en: 'Baki' },
         inventory: { bn: 'স্টক', en: 'Inventory' },
         credit: { bn: 'ক্রেডিট স্কোর', en: 'Credit' },
-        loans: { bn: 'লোন ও MFS', en: 'Loans' }
+        loans: { bn: 'লোন ও MFS', en: 'Loans' },
+        profile: { bn: 'প্রোফাইল', en: 'Profile' }
       };
 
       // ==================== HELPERS ====================
@@ -2889,13 +2925,15 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
  <button type="button" data-btab="ledger"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21zM9 8h6M9 12h6"/></svg><span data-blabel="ledger">খাতা</span></button>
  <button type="button" id="bottomMic" aria-label="Speak"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 003-3V6a3 3 0 10-6 0v6a3 3 0 003 3zm7-3a7 7 0 01-14 0M12 19v3"/></svg></button>
  <button type="button" data-btab="baki"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path stroke-linecap="round" d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M16 5a3.5 3.5 0 010 7M21 20c0-2.6-1.7-4.2-4-4.8"/></svg><span data-blabel="baki">বাকি</span></button>
+ <button type="button" data-btab="profile"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path stroke-linecap="round" d="M4 20c0-3.5 3.6-5.5 8-5.5s8 2 8 5.5"/></svg><span>Profile</span></button>
  <button type="button" id="moreBtn"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span data-blabel="more">আরও</span></button>
 </nav>
 <div id="moreSheet" class="no-print">
  <button type="button" data-btab="inventory"><span data-blabel="inventory">ইনভেন্টরি ও স্টক</span></button>
  <button type="button" data-btab="credit"><span data-blabel="credit">ক্রেডিট স্কোর</span></button>
  <button type="button" data-btab="loans">৳ <span data-blabel="loans">লোন ও MFS</span></button>
- <button type="button" id="moreApiBtn"><span data-blabel="settings">সেটিংস</span></button>
+ <button type="button" data-btab="profile"><span>Profile · প্রোফাইল</span></button>
+  <button type="button" id="moreApiBtn"><span data-blabel="settings">সেটিংস</span></button>
 </div>
 
 <script>
@@ -3093,12 +3131,64 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
   }
   document.getElementById('kkTabLogin').onclick=function(){tab(false)};
   document.getElementById('kkTabReg').onclick=function(){tab(true)};
+  var pendingPhoto=null;
+  function bankText(){var b=user&&user.bank_details;if(!b)return '';return typeof b==='string'?b:(b.text||b.account||JSON.stringify(b))}
   function applyUser(){
     if(!user)return;
     var el=document.getElementById('shopNameDisplay');
     if(el)el.textContent=user.shop_name||user.name||el.textContent;
-    if(el&&el.nextElementSibling)el.nextElementSibling.textContent=(user.address||'')+(user.phone?' • '+user.phone:'');
+    if(el&&el.nextElementSibling)el.nextElementSibling.textContent=(user.address||'')+(user.phone?' \u2022 '+user.phone:'');
+    var av=document.getElementById('sidebarAvatar');
+    if(av){if(user.photo){av.src=user.photo;av.style.display='block'}else av.style.display='none'}
+    fillProfile();
   }
+  function fillProfile(){
+    if(!user)return;
+    var set=function(id,v){var e=document.getElementById(id);if(e&&document.activeElement!==e)e.value=v||''};
+    set('pfName',user.name);set('pfShop',user.shop_name);set('pfAddress',user.address);
+    set('pfPhone',user.phone);set('pfGmail',user.gmail);set('pfBank',bankText());
+    var dn=document.getElementById('pfDisplayName');if(dn)dn.textContent=user.name||'Profile';
+    var ds=document.getElementById('pfDisplayShop');if(ds)ds.textContent=(user.shop_name||'')+(user.address?' \u2022 '+user.address:'');
+    var img=document.getElementById('pfPhoto'),ini=document.getElementById('pfInitial');
+    var src=pendingPhoto||user.photo;
+    if(img&&ini){if(src){img.src=src;img.style.display='block';ini.style.display='none'}
+      else{img.style.display='none';ini.style.display='flex';ini.textContent=(user.name||'K').trim().charAt(0).toUpperCase()}}
+  }
+  var pfInput=document.getElementById('pfPhotoInput');
+  if(pfInput)pfInput.addEventListener('change',function(){
+    var f=pfInput.files&&pfInput.files[0];if(!f)return;
+    var url=URL.createObjectURL(f),im=new Image();
+    im.onload=function(){
+      var c=document.createElement('canvas');c.width=256;c.height=256;
+      var ctx=c.getContext('2d'),m=Math.min(im.width,im.height);
+      ctx.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);
+      pendingPhoto=c.toDataURL('image/jpeg',0.82);URL.revokeObjectURL(url);fillProfile();
+      var msg=document.getElementById('pfMsg');if(msg){msg.style.color='#6ee7b7';msg.textContent='Photo ready \u2014 tap Save Changes.'}
+    };
+    im.src=url;
+  });
+  var pfForm=document.getElementById('pfForm');
+  if(pfForm)pfForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var msg=document.getElementById('pfMsg'),btn=document.getElementById('pfSave');
+    var payload={name:document.getElementById('pfName').value.trim(),
+      shop_name:document.getElementById('pfShop').value.trim(),
+      address:document.getElementById('pfAddress').value.trim(),
+      phone:document.getElementById('pfPhone').value.trim(),
+      gmail:document.getElementById('pfGmail').value.trim()||null,
+      bank_details:document.getElementById('pfBank').value.trim()||null};
+    if(pendingPhoto)payload.photo=pendingPhoto;
+    btn.disabled=true;msg.style.color='#a7f3d0';msg.textContent='Saving\u2026';
+    api('/api/me',{method:'PUT',body:JSON.stringify(payload)})
+      .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'error');return d})})
+      .then(function(d){user=d.user;pendingPhoto=null;localStorage.setItem(UK,JSON.stringify(user));applyUser();
+        msg.style.color='#6ee7b7';msg.textContent='Profile saved \u2713 \u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09bf\u09a4 \u09b9\u09af\u09bc\u09c7\u099b\u09c7';})
+      .catch(function(err){msg.style.color='#fca5a5';
+        msg.textContent=/already/.test(err.message)?'This phone number is already used by another account.':'Could not save. Please try again.';})
+      .finally(function(){btn.disabled=false});
+  });
+  var pfLogout=document.getElementById('pfLogout');
+  if(pfLogout)pfLogout.onclick=function(){var b=document.getElementById('kkLogoutBtn');if(b)b.click()};
   function addLogout(){
     if(document.getElementById('kkLogoutBtn'))return;
     var b=document.createElement('button');b.id='kkLogoutBtn';b.type='button';

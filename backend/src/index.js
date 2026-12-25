@@ -72,7 +72,8 @@ async function authUser(req, env) {
   return row || null;
 }
 function publicUser(u) {
-  return { id: u.id, name: u.name, address: u.address, phone: u.phone, gmail: u.gmail, shop_name: u.shop_name, created_at: u.created_at };
+  let bank=null; try{bank=u.bank_details?JSON.parse(u.bank_details):null}catch(e){bank=u.bank_details}
+  return { id: u.id, name: u.name, address: u.address, phone: u.phone, gmail: u.gmail, shop_name: u.shop_name, photo: u.photo||null, bank_details: bank, created_at: u.created_at };
 }
 async function createSession(env, userId) {
   const token = randomHex(32);
@@ -195,14 +196,26 @@ export default {
       if (path === "/api/me" && req.method === "GET") return json(req, { user: publicUser(user) });
       if (path === "/api/me" && (req.method === "PUT" || req.method === "PATCH")) {
         const b = await body(req);
+        const newPhone = b.phone !== undefined ? normPhone(b.phone) : user.phone;
+        if (!newPhone || newPhone.length < 6) return json(req, { error: "valid phone required" }, 400);
+        if (newPhone !== user.phone) {
+          const clash = await env.DB.prepare("SELECT id FROM users WHERE phone=? AND id<>?").bind(newPhone, user.id).first();
+          if (clash) return json(req, { error: "phone already registered" }, 409);
+        }
+        let photo = user.photo || null;
+        if (b.photo !== undefined) {
+          photo = b.photo || null;
+          if (photo && (!/^data:image\/(jpeg|png|webp);base64,/.test(photo) || photo.length > 400000))
+            return json(req, { error: "photo too large or invalid" }, 400);
+        }
         await env.DB.prepare(
-          "UPDATE users SET name=?, address=?, gmail=?, shop_name=?, bank_details=?, updated_at=datetime('now') WHERE id=?"
+          "UPDATE users SET name=?, address=?, phone=?, gmail=?, shop_name=?, bank_details=?, photo=?, updated_at=datetime('now') WHERE id=?"
         ).bind(
-          b.name ?? user.name, b.address ?? user.address,
+          b.name ?? user.name, b.address ?? user.address, newPhone,
           b.gmail !== undefined ? (b.gmail || null) : user.gmail,
           b.shop_name ?? b.shopName ?? user.shop_name,
-          b.bank_details !== undefined ? JSON.stringify(b.bank_details) : user.bank_details,
-          user.id
+          b.bank_details !== undefined ? (typeof b.bank_details === "string" ? b.bank_details : JSON.stringify(b.bank_details)) : user.bank_details,
+          photo, user.id
         ).run();
         const u = await env.DB.prepare("SELECT * FROM users WHERE id=?").bind(user.id).first();
         return json(req, { user: publicUser(u) });
