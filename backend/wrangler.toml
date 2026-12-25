@@ -1,0 +1,10 @@
+name = "khudrokhata-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+account_id = "1af86460fef65beb9f63b68fb15eb875"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "khudrokhata-db"
+database_id = "fc9889e4-b511-47ab-be35-2209adcf1d20"
+migrations_dir = "migrations"
