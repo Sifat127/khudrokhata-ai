@@ -156,7 +156,9 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
  main{padding-bottom:118px!important}
  #bottomNav{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:45;align-items:flex-end;justify-content:space-around;padding:10px 8px 8px;border-radius:22px;
   background:rgba(2,28,20,.86);border:1px solid var(--brd2);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
-  box-shadow:0 22px 48px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.16)}
+  box-shadow:0 22px 48px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .28s cubic-bezier(.32,.72,.24,1),opacity .22s ease;will-change:transform,opacity}
+ body.menu-open #bottomNav{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
  #bottomNav button{background:none;border:none;color:rgba(255,255,255,.82);font-size:12px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px;min-width:56px}
  #bottomNav button svg{width:21px;height:21px}
  #bottomNav button.on{color:#fff}
@@ -2600,11 +2602,17 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
       function openSidebar() {
         document.getElementById('sidebar').classList.remove('-translate-x-full');
         document.getElementById('mobileOverlay').classList.remove('hidden');
+        document.body.classList.add('menu-open');
+        var bn = document.getElementById('bottomNav');
+        if (bn) bn.setAttribute('aria-hidden', 'true');
       }
 
       function closeSidebar() {
         document.getElementById('sidebar').classList.add('-translate-x-full');
         document.getElementById('mobileOverlay').classList.add('hidden');
+        document.body.classList.remove('menu-open');
+        var bn = document.getElementById('bottomNav');
+        if (bn) bn.removeAttribute('aria-hidden');
       }
 
       // ==================== WEB SPEECH API (VOICE RECOGNITION) ====================
