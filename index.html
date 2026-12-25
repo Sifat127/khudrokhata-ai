@@ -83,7 +83,7 @@
 html{background:#02120c}
 body{color:#fff!important;font-size:15.5px;line-height:1.55;background:
  radial-gradient(900px 600px at 95% -10%,rgba(16,185,129,.34),transparent 62%),
- radial-gradient(800px 700px at -15% 35%,rgba(13,148,136,.30),transparent 62%),
+ radial-gradient(800px 700px at -15% 35%,rgba(16,185,129,.26),transparent 62%),
  radial-gradient(700px 600px at 85% 110%,rgba(5,150,105,.22),transparent 60%),
  linear-gradient(160deg,#02120c 0%,#03231a 45%,#043325 78%,#053b2a 100%)!important;background-attachment:fixed!important;min-height:100vh}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(255,255,255,.10) 1.1px,transparent 1.2px);background-size:24px 24px;opacity:.22}
@@ -103,10 +103,10 @@ header{background:rgba(2,26,19,.82)!important;backdrop-filter:blur(20px) saturat
 .text-emerald-700,.text-emerald-800,.text-emerald-600,.text-emerald-500{color:#6ee7b7!important}
 .text-amber-700,.text-amber-600,.text-amber-500{color:#fcd34d!important}
 .text-rose-600,.text-rose-500{color:#fda4af!important}
-.text-sky-700,.text-sky-600{color:#7dd3fc!important}
+.text-sky-700,.text-sky-600{color:#6ee7b7!important}
 .text-pink-700,.text-pink-600{color:#f9a8d4!important}
-.text-indigo-700,.text-indigo-600{color:#a5b4fc!important}
-.text-teal-700,.text-teal-600{color:#5eead4!important}
+.text-indigo-700,.text-indigo-600{color:#6ee7b7!important}
+.text-teal-700,.text-teal-600{color:#34d399!important}
 .border-slate-200,.border-slate-300,.border-slate-700,.border-slate-800,.border-slate-100,.border-emerald-200,.border-amber-200,.border-sky-200,.border-pink-200,.border-indigo-200,.border-teal-200,.border-rose-200{border-color:var(--brd)!important}
 .rounded-2xl{border-radius:18px!important}.rounded-xl{border-radius:12px!important}.rounded-lg{border-radius:10px!important}
 /* Buttons: solid emerald primary (white text), dark-glass secondary (white text). No white wash. */
@@ -134,13 +134,13 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
 /* Badges: dark tint + bright text (readable on glass) */
 .bg-emerald-100{background:rgba(16,185,129,.24)!important;color:#a7f3d0!important;border:1px solid rgba(110,231,183,.35)}
 .bg-amber-100{background:rgba(245,158,11,.24)!important;color:#fde68a!important;border:1px solid rgba(252,211,77,.35)}
-.bg-sky-100{background:rgba(14,165,233,.24)!important;color:#bae6fd!important;border:1px solid rgba(125,211,252,.35)}
+.bg-sky-100{background:rgba(16,185,129,.22)!important;color:#a7f3d0!important;border:1px solid rgba(110,231,183,.35)}
 .bg-pink-100{background:rgba(236,72,153,.24)!important;color:#fbcfe8!important;border:1px solid rgba(249,168,212,.35)}
-.bg-indigo-100{background:rgba(99,102,241,.26)!important;color:#c7d2fe!important;border:1px solid rgba(165,180,252,.35)}
-.bg-teal-100{background:rgba(20,184,166,.24)!important;color:#99f6e4!important;border:1px solid rgba(94,234,212,.35)}
+.bg-indigo-100{background:rgba(16,185,129,.22)!important;color:#a7f3d0!important;border:1px solid rgba(110,231,183,.35)}
+.bg-teal-100{background:rgba(5,150,105,.24)!important;color:#a7f3d0!important;border:1px solid rgba(52,211,153,.35)}
 .bg-rose-100{background:rgba(244,63,94,.24)!important;color:#fecdd3!important;border:1px solid rgba(253,164,175,.35)}
 .bg-orange-100{background:rgba(249,115,22,.24)!important;color:#fed7aa!important;border:1px solid rgba(253,186,116,.35)}
-.bg-emerald-400{background:#34d399!important}.bg-sky-400{background:#38bdf8!important}
+.bg-emerald-400{background:#34d399!important}.bg-sky-400{background:#34d399!important}
 .text-\[10px\]{font-size:11.5px!important}.text-\[11px\]{font-size:12.5px!important}
 #micBtn{border-radius:9999px!important;background:linear-gradient(160deg,#10b981,#047857)!important;color:#fff!important;border:1px solid rgba(167,243,208,.55)!important;box-shadow:0 16px 36px rgba(0,0,0,.42),0 0 0 8px rgba(16,185,129,.16),inset 0 1px 0 rgba(255,255,255,.35)!important}
 #micBtn svg{color:#fff!important}
@@ -325,51 +325,51 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
 }
 @media print{#bottomNav,#moreSheet{display:none!important}body{background:#fff!important;color:#000!important}}
 
-/* ===== v10 eco-palette approved UI (Sifat) =====
-   Mobile = ecopalette-mobile mockup same-to-same style: Space Grotesk display,
-   sharp rectangular buttons, frosted glass. Desktop = Option A Fraunces serif
-   for box headlines/amounts, same eco palette. */
-:root{--deep:#021D1B;--cyan:#034159;--teal:#02735E;--teal2:#038C65;--soft:#A9FFCB;
- --glass:linear-gradient(155deg,rgba(3,65,89,.58),rgba(2,29,27,.72));
- --glass2:linear-gradient(155deg,rgba(2,115,94,.42),rgba(3,65,89,.55));
- --brd:rgba(169,255,203,.22);--brd2:rgba(169,255,203,.38);--mut:rgba(255,255,255,.86);--mut2:rgba(255,255,255,.76)}
+/* ===== v11 green revert (Sifat) =====
+   Previous green variant restored: dark green-black gradient, emerald/sage
+   buttons with white text, no blue/teal-cyan. Geometry/fonts unchanged:
+   mobile Space Grotesk, desktop Option A Fraunces, sharp rectangular buttons. */
+:root{--deep:#010D09;--cyan:#043325;--teal:#047857;--teal2:#059669;--soft:#34D399;
+ --glass:linear-gradient(155deg,rgba(4,51,37,.58),rgba(1,13,9,.72));
+ --glass2:linear-gradient(155deg,rgba(5,150,105,.42),rgba(4,51,37,.55));
+ --brd:rgba(110,231,183,.22);--brd2:rgba(110,231,183,.38);--mut:rgba(255,255,255,.86);--mut2:rgba(255,255,255,.76)}
 html{background:var(--deep)}
 body{background:
- radial-gradient(820px 560px at 108% -12%,rgba(3,140,101,.55),transparent 62%),
- radial-gradient(700px 620px at -22% 30%,rgba(3,65,89,.72),transparent 64%),
- radial-gradient(640px 520px at 88% 112%,rgba(2,115,94,.42),transparent 62%),
- linear-gradient(165deg,#034159 0%,#021D1B 42%,#02735E 115%)!important}
+ radial-gradient(820px 560px at 108% -12%,rgba(16,185,129,.38),transparent 62%),
+ radial-gradient(700px 620px at -22% 30%,rgba(4,51,37,.72),transparent 64%),
+ radial-gradient(640px 520px at 88% 112%,rgba(5,150,105,.30),transparent 62%),
+ linear-gradient(165deg,#043325 0%,#010D09 42%,#03231A 115%)!important}
 body:before{background:
- radial-gradient(420px 700px at 112% 8%,rgba(169,255,203,.13),transparent 65%),
- radial-gradient(360px 620px at -14% 78%,rgba(3,140,101,.20),transparent 65%),
+ radial-gradient(420px 700px at 112% 8%,rgba(110,231,183,.13),transparent 65%),
+ radial-gradient(360px 620px at -14% 78%,rgba(16,185,129,.20),transparent 65%),
  radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.1px);background-size:auto,auto,26px 26px;opacity:.9}
-header{background:rgba(2,29,27,.86)!important;border-bottom:1px solid var(--brd)!important}
-#sidebar{background:linear-gradient(178deg,rgba(3,65,89,.82),rgba(2,29,27,.90))!important;border-right:1px solid var(--brd)}
+header{background:rgba(1,13,9,.86)!important;border-bottom:1px solid var(--brd)!important}
+#sidebar{background:linear-gradient(178deg,rgba(4,51,37,.82),rgba(1,13,9,.90))!important;border-right:1px solid var(--brd)}
 /* Sharp rectangular geometry */
 .rounded-2xl{border-radius:10px!important}.rounded-xl{border-radius:8px!important}.rounded-lg{border-radius:7px!important}
 button{border-radius:7px!important}
-input,select,textarea{border-radius:7px!important;background:rgba(2,29,27,.66)!important;border-color:var(--brd2)!important}
-input:focus,select:focus,textarea:focus{border-color:var(--soft)!important;box-shadow:0 0 0 3px rgba(169,255,203,.25)!important}
-/* Primary = soft green, dark text (mockup); secondary = dark glass */
+input,select,textarea{border-radius:7px!important;background:rgba(1,13,9,.66)!important;border-color:var(--brd2)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--soft)!important;box-shadow:0 0 0 3px rgba(52,211,153,.25)!important}
+/* Primary = solid emerald, white text (previous green variant); secondary = dark glass */
 .bg-emerald-600,.bg-emerald-500,.bg-emerald-700,.bg-teal-500,.bg-sky-500,.bg-sky-600,.bg-indigo-500,.bg-pink-600,.bg-pink-700,.bg-orange-600,.bg-orange-700,.bg-rose-600,.bg-purple-500,.nav-btn.bg-emerald-600{
- background:linear-gradient(160deg,#A9FFCB,#8df5b6)!important;color:#021D1B!important;border:1px solid rgba(169,255,203,.75)!important;
+ background:linear-gradient(160deg,#10B981,#059669)!important;color:#fff!important;border:1px solid rgba(110,231,183,.55)!important;
  box-shadow:0 10px 24px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.55)!important}
-.bg-emerald-600 *,.bg-emerald-500 *,.bg-emerald-700 *,.bg-teal-500 *,.bg-sky-500 *,.bg-indigo-500 *,.bg-pink-600 *,.bg-orange-600 *,.bg-rose-600 *{color:#021D1B!important}
-#quickAddHeaderBtn{background:linear-gradient(160deg,#A9FFCB,#8df5b6)!important;color:#021D1B!important}
-#micBtn,#micBtn.bg-gradient-to-br{border-radius:12px!important;background:linear-gradient(160deg,#A9FFCB,#8df5b6)!important;color:#021D1B!important;border:1px solid rgba(169,255,203,.8)!important;box-shadow:0 16px 34px rgba(0,0,0,.42),0 0 0 8px rgba(169,255,203,.14)!important}
-#micBtn svg{color:#021D1B!important}
-#langToggleBtn{border-radius:7px!important;background:rgba(3,65,89,.72)!important;border-color:var(--brd2)!important;color:#fff!important}
+.bg-emerald-600 *,.bg-emerald-500 *,.bg-emerald-700 *,.bg-teal-500 *,.bg-sky-500 *,.bg-indigo-500 *,.bg-pink-600 *,.bg-orange-600 *,.bg-rose-600 *{color:#fff!important}
+#quickAddHeaderBtn{background:linear-gradient(160deg,#10B981,#059669)!important;color:#fff!important}
+#micBtn,#micBtn.bg-gradient-to-br{border-radius:12px!important;background:linear-gradient(160deg,#10B981,#059669)!important;color:#fff!important;border:1px solid rgba(110,231,183,.6)!important;box-shadow:0 16px 34px rgba(0,0,0,.42),0 0 0 8px rgba(52,211,153,.14)!important}
+#micBtn svg{color:#fff!important}
+#langToggleBtn{border-radius:7px!important;background:rgba(4,51,37,.72)!important;border-color:var(--brd2)!important;color:#fff!important}
 .quick-actions button{border-radius:8px!important;background:var(--glass)!important;border-color:var(--brd2)!important}
 .quick-actions button span:first-child{color:var(--soft)}
-/* Labels + accents in soft green */
+/* Labels + accents in emerald/sage green; baki stays amber */
 .text-emerald-700,.text-emerald-600,.text-emerald-500,.text-teal-700,.text-teal-600{color:var(--soft)!important}
-.text-amber-700,.text-amber-600{color:var(--soft)!important}
-#recentTransactionsList .text-amber-700,#bakiCustomerGrid .text-amber-700{color:var(--soft)!important}
+.text-amber-700,.text-amber-600{color:#FBBF24!important}
+#recentTransactionsList .text-amber-700,#bakiCustomerGrid .text-amber-700{color:#FBBF24!important}
 #recentTransactionsList .text-emerald-700{color:var(--soft)!important}
 #simResultScore,#simResultLoan{color:var(--soft)!important}
 .bg-emerald-400{background:var(--soft)!important}
-.accent-emerald-600{accent-color:#038C65!important}
-input[type=range]{accent-color:#038C65!important}
+.accent-emerald-600{accent-color:#059669!important}
+input[type=range]{accent-color:#059669!important}
 /* Display typography: mobile Space Grotesk */
 h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#creditScoreBig,
 #bakiOutstandingSum,#bakiCustomerCount,#bakiRecoveryRateCard,#simResultScore,#simResultLoan{
@@ -380,11 +380,11 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
  #ecoGreeting{display:block;margin:2px 0 18px}
  #ecoGreeting .greet{font-family:'Space Grotesk','Hind Siliguri',sans-serif;font-size:34px;line-height:1.14;font-weight:700;color:#fff;letter-spacing:-.02em}
  #ecoGreeting .sub{color:rgba(255,255,255,.86);font-size:15px;margin-top:7px}
- #bottomNav{border-radius:12px!important;background:rgba(2,29,27,.90)!important;border-color:var(--brd2)!important}
+ #bottomNav{border-radius:12px!important;background:rgba(1,13,9,.90)!important;border-color:var(--brd2)!important}
  #bottomNav button.on svg{color:var(--soft)!important}
- #bottomMic{border-radius:12px!important;background:linear-gradient(160deg,#A9FFCB,#8df5b6)!important;color:#021D1B!important;border-color:rgba(169,255,203,.8)!important;box-shadow:0 16px 32px rgba(0,0,0,.45),0 0 0 7px rgba(169,255,203,.15)!important}
- #bottomMic svg{color:#021D1B!important}
- #moreSheet{border-radius:12px!important;background:rgba(2,29,27,.94)!important;border-color:var(--brd2)!important}
+ #bottomMic{border-radius:12px!important;background:linear-gradient(160deg,#10B981,#059669)!important;color:#fff!important;border-color:rgba(110,231,183,.6)!important;box-shadow:0 16px 32px rgba(0,0,0,.45),0 0 0 7px rgba(52,211,153,.15)!important}
+ #bottomMic svg{color:#fff!important}
+ #moreSheet{border-radius:12px!important;background:rgba(1,13,9,.94)!important;border-color:var(--brd2)!important}
  #moreSheet button{border-radius:8px!important}
  #recentTransactionsList>div,#bakiCustomerGrid>div{border-radius:10px!important}
 }
