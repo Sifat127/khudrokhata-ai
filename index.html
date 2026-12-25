@@ -1221,12 +1221,19 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (window.__kkOnSave) window.__kkOnSave(state);
         } catch (err) {
           // ignore storage errors
         }
       }
 
       let state = loadState();
+      window.__kkApp = {
+        getState: function(){ return state; },
+        setState: function(ns){ state = ns; saveState(); renderAll(); },
+        freshState: function(){ var f = getInitialState(); f.transactions = []; f.appliedLoans = []; return f; },
+        render: function(){ renderAll(); }
+      };
       let cashflowChartInstance = null;
       let creditRadarInstance = null;
       let recognition = null;
@@ -2960,5 +2967,192 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
  if(en){b.innerHTML='Khudro<em>Khata</em>';t.textContent="Your shop's accounts, in your own voice."}
  else{b.textContent='ক্ষুদ্রখাতা';t.textContent='আপনার দোকানের হিসাব, আপনার মুখের কথায়।'}}
  homeLang();var lt=document.getElementById('langToggleBtn');if(lt)lt.addEventListener('click',function(){setTimeout(homeLang,80)});})();</script>
+
+<!-- ===== KhudroKhata account (login / registration) ===== -->
+<style>
+#kkAuth{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(900px 600px at 20% -10%,#0a5c3f 0%,transparent 60%),linear-gradient(160deg,#010d09,#043325 70%,#021a12);font-family:'Inter','Hind Siliguri',sans-serif;overflow-y:auto}
+#kkAuth.hidden{display:none}
+.kk-card{width:100%;max-width:420px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);border-radius:14px;padding:28px 26px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.kk-brand{font-family:'Space Grotesk','Hind Siliguri',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.5px}
+.kk-brand em{color:#34d399;font-style:normal}
+.kk-tag{color:rgba(255,255,255,.82);font-size:14px;margin:4px 0 20px}
+.kk-tabs{display:flex;gap:8px;margin-bottom:18px}
+.kk-tabs button{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.kk-tabs button.on{background:#059669;border-color:#059669}
+.kk-f{margin-bottom:12px}
+.kk-f label{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.88);margin-bottom:5px}
+.kk-f input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.35);color:#fff;font-size:15px;outline:none}
+.kk-f input:focus{border-color:#34d399}
+.kk-submit{width:100%;padding:13px;border:none;border-radius:8px;background:#059669;color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px}
+.kk-submit:disabled{opacity:.6}
+.kk-err{display:none;background:rgba(244,63,94,.16);border:1px solid rgba(251,113,133,.5);color:#fecdd3;padding:10px 12px;border-radius:8px;font-size:13.5px;margin-bottom:12px}
+.kk-note{font-size:12.5px;color:rgba(255,255,255,.7);text-align:center;margin-top:14px}
+#kkLogoutBtn{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:8px}
+</style>
+<div id="kkAuth" class="no-print">
+ <div class="kk-card">
+  <div class="kk-brand">Khudro<em>Khata</em> · ক্ষুদ্রখাতা</div>
+  <p class="kk-tag">Your shop's accounts, in your own voice.<br>আপনার দোকানের হিসাব, আপনার মুখের কথায়।</p>
+  <div class="kk-tabs">
+    <button type="button" id="kkTabLogin" class="on">Login · লগইন</button>
+    <button type="button" id="kkTabReg">New account · নতুন অ্যাকাউন্ট</button>
+  </div>
+  <div class="kk-err" id="kkErr"></div>
+  <form id="kkLoginForm">
+    <div class="kk-f"><label>Phone number (username) · ফোন নম্বর</label><input id="kkLoginPhone" type="tel" autocomplete="username" required placeholder="01XXXXXXXXX"></div>
+    <div class="kk-f"><label>Password · পাসওয়ার্ড</label><input id="kkLoginPass" type="password" autocomplete="current-password" required></div>
+    <button class="kk-submit" type="submit">Login · লগইন করুন</button>
+  </form>
+  <form id="kkRegForm" style="display:none">
+    <div class="kk-f"><label>Your name · আপনার নাম *</label><input id="kkRegName" required autocomplete="name"></div>
+    <div class="kk-f"><label>Shop name · দোকানের নাম</label><input id="kkRegShop"></div>
+    <div class="kk-f"><label>Address / location · ঠিকানা</label><input id="kkRegAddress" autocomplete="street-address"></div>
+    <div class="kk-f"><label>Phone number (username) · ফোন নম্বর *</label><input id="kkRegPhone" type="tel" required autocomplete="username" placeholder="01XXXXXXXXX"></div>
+    <div class="kk-f"><label>Gmail (optional) · জিমেইল (ঐচ্ছিক)</label><input id="kkRegGmail" type="email" autocomplete="email"></div>
+    <div class="kk-f"><label>Password (min 6) · পাসওয়ার্ড *</label><input id="kkRegPass" type="password" required minlength="6" autocomplete="new-password"></div>
+    <button class="kk-submit" type="submit">Create account · অ্যাকাউন্ট খুলুন</button>
+  </form>
+  <p class="kk-note">No OTP needed — phone + password only.<br>OTP লাগবে না — ফোন আর পাসওয়ার্ডই যথেষ্ট।</p>
+ </div>
+</div>
+<script>
+(function(){
+  var API='https://khudrokhata-api.252-15-590.workers.dev';
+  var TK='kk_token', UK='kk_user';
+  var overlay=document.getElementById('kkAuth'), errBox=document.getElementById('kkErr');
+  var token=localStorage.getItem(TK)||'', user=null;
+  try{user=JSON.parse(localStorage.getItem(UK)||'null')}catch(e){}
+  var saveTimer=null, syncing=false, knownTx={};
+  function showErr(m){errBox.textContent=m;errBox.style.display=m?'block':'none'}
+  function headers(){return {'Content-Type':'application/json','Authorization':'Bearer '+token}}
+  function api(path,opts){opts=opts||{};opts.headers=headers();return fetch(API+path,opts)}
+  function tab(reg){
+    document.getElementById('kkLoginForm').style.display=reg?'none':'block';
+    document.getElementById('kkRegForm').style.display=reg?'block':'none';
+    document.getElementById('kkTabLogin').classList.toggle('on',!reg);
+    document.getElementById('kkTabReg').classList.toggle('on',reg);
+    showErr('');
+  }
+  document.getElementById('kkTabLogin').onclick=function(){tab(false)};
+  document.getElementById('kkTabReg').onclick=function(){tab(true)};
+  function applyUser(){
+    if(!user)return;
+    var el=document.getElementById('shopNameDisplay');
+    if(el)el.textContent=user.shop_name||user.name||el.textContent;
+    if(el&&el.nextElementSibling)el.nextElementSibling.textContent=(user.address||'')+(user.phone?' • '+user.phone:'');
+  }
+  function addLogout(){
+    if(document.getElementById('kkLogoutBtn'))return;
+    var b=document.createElement('button');b.id='kkLogoutBtn';b.type='button';
+    b.textContent='Logout · লগআউট';
+    b.onclick=function(){
+      api('/api/logout',{method:'POST'}).catch(function(){});
+      localStorage.removeItem(TK);localStorage.removeItem(UK);
+      token='';user=null;overlay.classList.remove('hidden');tab(false);
+    };
+    var host=document.querySelector('#sidebar .p-4.border-t')||document.getElementById('sidebar');
+    if(host)host.appendChild(b);
+    var ms=document.getElementById('moreSheet');
+    if(ms){var b2=b.cloneNode(true);b2.id='kkLogoutBtn2';b2.onclick=b.onclick;ms.appendChild(b2)}
+  }
+  function enterApp(){overlay.classList.add('hidden');applyUser();addLogout()}
+  function loadServerState(){
+    return api('/api/state').then(function(r){
+      if(r.status===401)throw new Error('unauthorized');
+      return r.json();
+    }).then(function(d){
+      if(d&&d.state&&Array.isArray(d.state.transactions)){
+        window.__kkApp.setState(d.state);
+      }else{
+        // brand-new account: clean shop, no demo transactions
+        var f=window.__kkApp.freshState();
+        var cur=window.__kkApp.getState(); if(cur&&cur.lang)f.lang=cur.lang;
+        window.__kkApp.setState(f);
+        pushState(f);
+      }
+      enterApp();
+    });
+  }
+  function pushState(st){
+    if(!token)return Promise.resolve();
+    return api('/api/state',{method:'PUT',body:JSON.stringify({state:st})}).catch(function(){});
+  }
+  window.__kkOnSave=function(st){
+    if(!token||syncing)return;
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(function(){pushState(st)},900);
+  };
+  function afterAuth(d){
+    token=d.token;user=d.user;
+    localStorage.setItem(TK,token);localStorage.setItem(UK,JSON.stringify(user));
+    return loadServerState();
+  }
+  function friendly(e){
+    var m=(e&&e.message)||'';
+    if(/already registered/.test(m))return 'এই ফোন নম্বরে অ্যাকাউন্ট আছে — login করুন। / Phone already registered, please login.';
+    if(/invalid/.test(m))return 'ফোন নম্বর বা পাসওয়ার্ড ভুল। / Wrong phone or password.';
+    if(/required|min/.test(m))return 'নাম, ফোন আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড লাগবে। / Name, phone and 6+ char password required.';
+    return 'সমস্যা হয়েছে, আবার চেষ্টা করুন। / Something went wrong, try again.';
+  }
+  function submit(path,payload,btn){
+    showErr('');btn.disabled=true;
+    fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'error');return d})})
+      .then(afterAuth)
+      .catch(function(e){showErr(friendly(e))})
+      .finally(function(){btn.disabled=false});
+  }
+  document.getElementById('kkLoginForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    submit('/api/login',{phone:document.getElementById('kkLoginPhone').value.trim(),
+      password:document.getElementById('kkLoginPass').value},e.target.querySelector('.kk-submit'));
+  });
+  document.getElementById('kkRegForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    submit('/api/register',{
+      name:document.getElementById('kkRegName').value.trim(),
+      shop_name:document.getElementById('kkRegShop').value.trim(),
+      address:document.getElementById('kkRegAddress').value.trim(),
+      phone:document.getElementById('kkRegPhone').value.trim(),
+      gmail:document.getElementById('kkRegGmail').value.trim()||undefined,
+      password:document.getElementById('kkRegPass').value},e.target.querySelector('.kk-submit'));
+  });
+  // Backend CSV export: sync transactions table, then download /api/export.csv
+  var csvBtn=document.getElementById('exportCsvBtn');
+  if(csvBtn){
+    csvBtn.addEventListener('click',function(e){
+      if(!token)return; // local fallback handler runs
+      e.preventDefault();e.stopImmediatePropagation();
+      var st=window.__kkApp.getState(), uid=(user&&user.id)||'u';
+      var jobs=(st.transactions||[]).map(function(tx){
+        return api('/api/transactions',{method:'POST',body:JSON.stringify({
+          id:uid+'-'+tx.id,type:tx.type,amount:tx.amount,customer_name:tx.customer||'',
+          method:tx.method||'',note:(tx.item||'')})}).catch(function(){});
+      });
+      Promise.all(jobs).then(function(){return api('/api/export.csv')})
+        .then(function(r){if(!r.ok)throw new Error('x');return r.blob()})
+        .then(function(blob){
+          var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+          a.download='khudrokhata-export.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+        }).catch(function(){});
+    },true);
+  }
+  // Boot: existing session?
+  if(token){
+    api('/api/me').then(function(r){
+      if(r.status===401)throw new Error('unauthorized');
+      return r.json();
+    }).then(function(d){if(d.user){user=d.user;localStorage.setItem(UK,JSON.stringify(user))}return loadServerState()})
+    .catch(function(e){
+      if(e&&e.message==='unauthorized'){
+        localStorage.removeItem(TK);localStorage.removeItem(UK);token='';user=null;
+        overlay.classList.remove('hidden');
+      }else{
+        enterApp(); // offline: local fallback
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
