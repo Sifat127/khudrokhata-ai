@@ -2970,49 +2970,60 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
 
 <!-- ===== KhudroKhata account (login / registration) ===== -->
 <style>
-#kkAuth{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(900px 600px at 20% -10%,#0a5c3f 0%,transparent 60%),linear-gradient(160deg,#010d09,#043325 70%,#021a12);font-family:'Inter','Hind Siliguri',sans-serif;overflow-y:auto}
+#kkAuth{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px 16px;background:radial-gradient(900px 600px at 20% -10%,rgba(16,185,129,.35),transparent 60%),radial-gradient(700px 500px at 90% 110%,rgba(5,150,105,.25),transparent 60%),linear-gradient(160deg,#010d09,#043325 70%,#021a12);overflow-y:auto}
 #kkAuth.hidden{display:none}
-.kk-card{width:100%;max-width:420px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);border-radius:14px;padding:28px 26px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.kk-brand{font-family:'Space Grotesk','Hind Siliguri',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.5px}
-.kk-brand em{color:#34d399;font-style:normal}
-.kk-tag{color:rgba(255,255,255,.82);font-size:14px;margin:4px 0 20px}
-.kk-tabs{display:flex;gap:8px;margin-bottom:18px}
-.kk-tabs button{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
-.kk-tabs button.on{background:#059669;border-color:#059669}
-.kk-f{margin-bottom:12px}
-.kk-f label{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.88);margin-bottom:5px}
-.kk-f input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.35);color:#fff;font-size:15px;outline:none}
-.kk-f input:focus{border-color:#34d399}
-.kk-submit{width:100%;padding:13px;border:none;border-radius:8px;background:#059669;color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px}
+#kkAuth *{font-family:'Inter',system-ui,sans-serif!important;box-sizing:border-box}
+.kk-card{width:100%;max-width:384px;margin:auto;background:linear-gradient(155deg,rgba(7,52,39,.72),rgba(3,30,22,.66));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border-radius:18px;padding:30px 28px 26px;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);text-align:center}
+.kk-logo{width:64px;height:64px;margin:0 auto 14px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,rgba(16,185,129,.28),rgba(4,47,36,.55));border:1px solid rgba(110,231,183,.45);box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22)}
+#kkAuth .kk-brand{font-family:'Fraunces',serif!important;font-size:34px;line-height:1.1;font-weight:600;letter-spacing:.2px;margin-bottom:22px}
+.kk-brand em{color:#6ee7b7;font-style:italic}
+.kk-tabs{display:flex;gap:4px;padding:4px;margin-bottom:20px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.14);border-radius:11px}
+.kk-tabs button{flex:1;height:38px;padding:0 8px;border-radius:8px!important;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.78);font-weight:600;font-size:14.5px;cursor:pointer;transition:background .15s,color .15s}
+.kk-tabs button.on{background:linear-gradient(160deg,#059669,#047857);border-color:rgba(110,231,183,.45);color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.35)}
+#kkAuth form{text-align:left}
+.kk-f{margin-bottom:13px}
+.kk-f label{display:block;font-size:13px;font-weight:600;letter-spacing:.2px;color:rgba(255,255,255,.88);margin-bottom:6px}
+.kk-f label span{color:rgba(255,255,255,.55);font-weight:500}
+.kk-f input{width:100%;height:44px;padding:0 13px;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(0,0,0,.34);color:#fff;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.kk-f input::placeholder{color:rgba(255,255,255,.42)}
+.kk-f input:focus{border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.kk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kk-submit{width:100%;height:45px;padding:0;border:1px solid rgba(110,231,183,.45);border-radius:10px!important;background:linear-gradient(160deg,#059669,#047857);color:#fff;font-size:15.5px;font-weight:700;letter-spacing:.2px;cursor:pointer;margin-top:5px;box-shadow:0 10px 24px rgba(5,150,105,.32)}
+.kk-submit:hover{filter:brightness(1.08)}
 .kk-submit:disabled{opacity:.6}
-.kk-err{display:none;background:rgba(244,63,94,.16);border:1px solid rgba(251,113,133,.5);color:#fecdd3;padding:10px 12px;border-radius:8px;font-size:13.5px;margin-bottom:12px}
-.kk-note{font-size:12.5px;color:rgba(255,255,255,.7);text-align:center;margin-top:14px}
+.kk-bn{font-family:'Hind Siliguri',sans-serif!important;font-size:12px;color:rgba(255,255,255,.55);text-align:center;margin-top:10px}
+.kk-err{display:none;background:rgba(244,63,94,.16);border:1px solid rgba(251,113,133,.5);color:#fecdd3;padding:9px 12px;border-radius:9px;font-size:13.5px;margin-bottom:13px;text-align:left}
 #kkLogoutBtn{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;margin-top:8px}
+@media (max-width:480px){.kk-card{max-width:360px;padding:22px 22px 20px}.kk-logo{width:52px;height:52px;border-radius:14px;margin-bottom:10px}#kkAuth .kk-brand{font-size:29px;margin-bottom:16px}.kk-tabs{margin-bottom:16px}.kk-f{margin-bottom:10px}.kk-f input{height:42px}.kk-submit{height:44px}.kk-row{grid-template-columns:1fr;gap:0}}
 </style>
 <div id="kkAuth" class="no-print">
  <div class="kk-card">
-  <div class="kk-brand">Khudro<em>Khata</em> · ক্ষুদ্রখাতা</div>
-  <p class="kk-tag">Your shop's accounts, in your own voice.<br>আপনার দোকানের হিসাব, আপনার মুখের কথায়।</p>
+  <div class="kk-logo"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 14c-5-3.4-11-4.6-18-4v36c7-.6 13 .6 18 4 5-3.4 11-4.6 18-4V10c-7-.6-13 .6-18 4z" stroke="#6EE7B7" stroke-width="3" stroke-linejoin="round"/><path d="M32 14v36" stroke="#6EE7B7" stroke-width="3"/><path d="M20 26v8M25 22v16M39 22v16M44 26v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <div class="kk-brand">Khudro<em>Khata</em></div>
   <div class="kk-tabs">
-    <button type="button" id="kkTabLogin" class="on">Login · লগইন</button>
-    <button type="button" id="kkTabReg">New account · নতুন অ্যাকাউন্ট</button>
+    <button type="button" id="kkTabLogin" class="on">Login</button>
+    <button type="button" id="kkTabReg">New Account</button>
   </div>
   <div class="kk-err" id="kkErr"></div>
   <form id="kkLoginForm">
-    <div class="kk-f"><label>Phone number (username) · ফোন নম্বর</label><input id="kkLoginPhone" type="tel" autocomplete="username" required placeholder="01XXXXXXXXX"></div>
-    <div class="kk-f"><label>Password · পাসওয়ার্ড</label><input id="kkLoginPass" type="password" autocomplete="current-password" required></div>
-    <button class="kk-submit" type="submit">Login · লগইন করুন</button>
+    <div class="kk-f"><label for="kkLoginPhone">Phone Number</label><input id="kkLoginPhone" type="tel" autocomplete="username" required placeholder="01XXXXXXXXX"></div>
+    <div class="kk-f"><label for="kkLoginPass">Password</label><input id="kkLoginPass" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+    <button class="kk-submit" type="submit">Login</button>
   </form>
   <form id="kkRegForm" style="display:none">
-    <div class="kk-f"><label>Your name · আপনার নাম *</label><input id="kkRegName" required autocomplete="name"></div>
-    <div class="kk-f"><label>Shop name · দোকানের নাম</label><input id="kkRegShop"></div>
-    <div class="kk-f"><label>Address / location · ঠিকানা</label><input id="kkRegAddress" autocomplete="street-address"></div>
-    <div class="kk-f"><label>Phone number (username) · ফোন নম্বর *</label><input id="kkRegPhone" type="tel" required autocomplete="username" placeholder="01XXXXXXXXX"></div>
-    <div class="kk-f"><label>Gmail (optional) · জিমেইল (ঐচ্ছিক)</label><input id="kkRegGmail" type="email" autocomplete="email"></div>
-    <div class="kk-f"><label>Password (min 6) · পাসওয়ার্ড *</label><input id="kkRegPass" type="password" required minlength="6" autocomplete="new-password"></div>
-    <button class="kk-submit" type="submit">Create account · অ্যাকাউন্ট খুলুন</button>
+    <div class="kk-row">
+      <div class="kk-f"><label for="kkRegName">Your Name</label><input id="kkRegName" required autocomplete="name" placeholder="Full name"></div>
+      <div class="kk-f"><label for="kkRegShop">Shop Name</label><input id="kkRegShop" placeholder="Shop name"></div>
+    </div>
+    <div class="kk-f"><label for="kkRegAddress">Address</label><input id="kkRegAddress" autocomplete="street-address" placeholder="Area, district"></div>
+    <div class="kk-f"><label for="kkRegPhone">Phone Number</label><input id="kkRegPhone" type="tel" required autocomplete="username" placeholder="01XXXXXXXXX"></div>
+    <div class="kk-row">
+      <div class="kk-f"><label for="kkRegGmail">Gmail <span>(optional)</span></label><input id="kkRegGmail" type="email" autocomplete="email" placeholder="you@gmail.com"></div>
+      <div class="kk-f"><label for="kkRegPass">Password</label><input id="kkRegPass" type="password" required minlength="6" autocomplete="new-password" placeholder="Min. 6 characters"></div>
+    </div>
+    <button class="kk-submit" type="submit">Create Account</button>
+    <p class="kk-bn">নতুন অ্যাকাউন্ট খুলুন</p>
   </form>
-  <p class="kk-note">No OTP needed — phone + password only.<br>OTP লাগবে না — ফোন আর পাসওয়ার্ডই যথেষ্ট।</p>
  </div>
 </div>
 <script>
@@ -3089,10 +3100,10 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
   }
   function friendly(e){
     var m=(e&&e.message)||'';
-    if(/already registered/.test(m))return 'এই ফোন নম্বরে অ্যাকাউন্ট আছে — login করুন। / Phone already registered, please login.';
-    if(/invalid/.test(m))return 'ফোন নম্বর বা পাসওয়ার্ড ভুল। / Wrong phone or password.';
-    if(/required|min/.test(m))return 'নাম, ফোন আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড লাগবে। / Name, phone and 6+ char password required.';
-    return 'সমস্যা হয়েছে, আবার চেষ্টা করুন। / Something went wrong, try again.';
+    if(/already registered/.test(m))return 'This phone number is already registered. Please login.';
+    if(/invalid/.test(m))return 'Wrong phone number or password.';
+    if(/required|min/.test(m))return 'Name, phone and a 6+ character password are required.';
+    return 'Something went wrong. Please try again.';
   }
   function submit(path,payload,btn){
     showErr('');btn.disabled=true;
