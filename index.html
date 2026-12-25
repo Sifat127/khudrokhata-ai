@@ -422,11 +422,26 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
  #kpiCreditScore{font-size:26px!important}
  #homeHero .tag{white-space:normal}
 }
+/* Desktop/Windows: previous dashboard (no hero) — hero is mobile-only */
 @media(min-width:1024px){
- #homeHero{padding-top:14px}
- #homeHero .brand{font-family:'Fraunces','Hind Siliguri',Georgia,serif!important;font-weight:600;font-size:36px}
+ #homeHero{display:none!important}
+ #todayHead{display:none!important}
+ #tab-dashboard{display:flex;flex-direction:column;gap:20px}
+ #tab-dashboard>*{margin-top:0!important}
+ #tab-dashboard>.kpi-grid{order:1}
+ #tab-dashboard>.quick-actions{order:2}
+ #tab-dashboard>:nth-child(2){order:3}
+ #tab-dashboard>:nth-child(6){order:4}
+ #micRow{flex-direction:row!important;align-items:center!important;gap:20px!important}
+ #micRings{width:auto;height:auto;flex-shrink:0}
+ #micRings .ring{display:none!important}
+ #micBtn,#micBtn.bg-gradient-to-br{width:76px!important;height:76px!important;border-radius:12px!important}
+ #micBtn svg{width:34px;height:34px}
+ #micRow>div:last-child{text-align:left!important}
+ #micStatus{font-family:'Fraunces','Hind Siliguri',Georgia,serif!important;font-size:20px!important;text-align:left}
+ #micHint{text-align:left}
+ #waveVisualizer{justify-content:flex-start!important}
  .sec-head h2{font-family:'Fraunces','Hind Siliguri',Georgia,serif!important;font-size:20px}
- #micStatus{font-family:'Fraunces','Hind Siliguri',Georgia,serif!important;font-size:20px!important}
 }
 </style>
 </head>
@@ -564,7 +579,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
               </div>
 
               <!-- Mic Button & Waveform -->
-              <div class="rounded-2xl p-5 flex flex-col items-center gap-4 mb-4">
+              <div id="micRow" class="rounded-2xl p-5 flex flex-col items-center gap-4 mb-4">
                 <div id="micRings"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><button id="micBtn" type="button" class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white flex items-center justify-center shadow-lg transition shrink-0 focus:outline-none" aria-label="Start Voice Input">
                   <svg id="micSvg" class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
@@ -616,7 +631,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
  <button type="button" data-qa="cash_sale"><span>৳</span><span data-qa-label="qa_cash">নগদ বিক্রি</span></button>
  <button type="button" data-qa="stock"><span style="display:flex;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span data-qa-label="qa_stock">স্টক</span></button>
 </div>
-<div class="sec-head"><h2>আজকের হিসাব</h2><span>সব দেখুন</span></div>
+<div class="sec-head" id="todayHead"><h2>আজকের হিসাব</h2><span>সব দেখুন</span></div>
         <!-- KPI Cards Row -->
         <div class="kpi-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
