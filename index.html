@@ -173,15 +173,15 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
 .bg-gradient-to-r,.bg-gradient-to-br{background:linear-gradient(150deg,rgba(6,78,59,.92),rgba(4,47,36,.88))!important;border:1px solid var(--brd2);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 18px 42px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.16)}
 #micBtn.bg-gradient-to-br{background:linear-gradient(160deg,#10b981,#047857)!important}
 @media(max-width:767px){
- header{padding:10px 12px!important;gap:6px!important}
- header>div:first-child{gap:6px!important;flex:1;min-width:0}
+ header{padding:10px 10px!important;gap:5px!important}
+ header>div:first-child{gap:4px!important;flex:1;min-width:0}
  #openSidebarBtn{padding:6px!important;flex-shrink:0}
- #pageTitle{font-size:15.5px!important;line-height:1.3;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ #pageTitle{font-size:16px!important;line-height:1.25;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
  #pageSubtitle{display:none!important}
- header>div:last-child{gap:6px!important}
- #ttsToggleBtn{padding:7px 8px!important}
- #langToggleBtn{padding:7px 9px!important;font-size:12px!important;white-space:nowrap}
- #quickAddHeaderBtn{padding:8px 10px!important;font-size:12.5px!important;white-space:nowrap}
+ header>div:last-child{gap:5px!important}
+ #ttsToggleBtn{padding:6px 7px!important}
+ #langToggleBtn{padding:7px 7px!important;font-size:11.5px!important;white-space:nowrap}
+ #quickAddHeaderBtn{padding:8px 8px!important;font-size:12px!important;white-space:nowrap}
  main{padding:14px 14px 136px!important}
  /* Tables fit the phone: hide secondary columns, keep amount visible, no cut-off */
  table th,table td{padding:10px 8px!important;font-size:13.5px}
@@ -213,6 +213,115 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
 @media(max-width:767px){
  #tab-ledger td:nth-child(1){font-size:12px;line-height:1.45}
  #tab-ledger td:nth-child(2) span{font-size:11px!important;padding:3px 7px!important;white-space:nowrap}
+}
+
+@media(max-width:767px){
+ #tab-ledger th:nth-child(1),#tab-ledger td:nth-child(1){width:24%}
+ #tab-ledger th:nth-child(2),#tab-ledger td:nth-child(2){width:22%}
+ #tab-ledger th:nth-child(3),#tab-ledger td:nth-child(3){width:30%}
+ #tab-ledger td:nth-child(1){font-size:11.5px;white-space:normal;word-break:break-word;overflow:hidden}
+}
+
+/* ===== v7 contrast fix (Sifat circled Recent transactions) =====
+   Root cause: opacity-variant pale surfaces (bg-slate-50/70, /50, hover:/80,
+   bg-orange-50/70, bg-pink-50/70) were not in the dark-glass override list,
+   so Tailwind painted pale cards and bright text sat on them unreadable.
+   Fix: every pale/opacity surface becomes dark glass; white primary text,
+   >=.82 muted, vivid amounts. Minimalist: one dark-green glass system. */
+.bg-slate-50\/50,.bg-slate-50\/70,.bg-orange-50\/70,.bg-pink-50\/70,
+.bg-emerald-500\/20,.bg-sky-500\/20,.bg-purple-500\/20,.bg-amber-500\/20,
+.bg-slate-800\/80,.bg-slate-900\/60{
+ background:linear-gradient(155deg,rgba(8,58,43,.82),rgba(3,32,23,.78))!important;
+ border:1px solid var(--brd)!important;color:#fff!important;
+ backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important}
+.hover\:bg-slate-50:hover,.hover\:bg-slate-50\/80:hover,.hover\:bg-slate-100:hover,
+.hover\:bg-slate-200:hover,.hover\:bg-emerald-100:hover,.hover\:bg-amber-100:hover,
+.hover\:bg-sky-100:hover,.hover\:bg-pink-100:hover,.hover\:bg-indigo-100:hover,
+.hover\:bg-teal-100:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+/* Recent transactions rows: dark glass, bright name, clear meta, vivid amount */
+#recentTransactionsList>div{
+ background:linear-gradient(155deg,rgba(8,58,43,.85),rgba(3,32,23,.80))!important;
+ border:1px solid var(--brd2)!important;border-radius:14px!important;padding:13px 14px!important;
+ backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.28)!important}
+#recentTransactionsList .text-slate-800{color:#ffffff!important;font-size:14px!important;font-weight:700!important}
+#recentTransactionsList p{color:rgba(255,255,255,.84)!important;font-size:12.5px!important;margin-top:4px!important}
+#recentTransactionsList>div>span{font-size:16px!important;font-weight:800!important;letter-spacing:.01em}
+#recentTransactionsList .text-emerald-700{color:#34d399!important}
+#recentTransactionsList .text-amber-700{color:#fbbf24!important}
+#recentTransactionsList .text-rose-600{color:#fb7185!important}
+/* Badges: dark tint + near-white tinted text, never pale-on-pale */
+.bg-emerald-100{color:#d1fae5!important}.bg-amber-100{color:#fef3c7!important}
+.bg-sky-100{color:#e0f2fe!important}.bg-pink-100{color:#fce7f3!important}
+.bg-indigo-100{color:#e0e7ff!important}.bg-teal-100{color:#ccfbf1!important}
+.bg-rose-100{color:#ffe4e6!important}.bg-orange-100{color:#ffedd5!important}
+.text-emerald-800,.text-sky-800,.text-amber-800,.text-pink-800,.text-teal-800{color:inherit!important}
+/* Baki customer cards + any slate-50/50 card */
+#bakiCustomerGrid>div{background:linear-gradient(155deg,rgba(8,58,43,.85),rgba(3,32,23,.80))!important;border:1px solid var(--brd2)!important}
+#bakiCustomerGrid .text-amber-700{color:#fbbf24!important}
+/* Amounts / accents everywhere: vivid on dark */
+.text-emerald-700,.text-emerald-600{color:#34d399!important}
+.text-amber-700{color:#fbbf24!important}
+.text-rose-600{color:#fb7185!important}
+.text-orange-700,.text-orange-800{color:#fdba74!important}
+.text-purple-400{color:#c4b5fd!important}
+.text-slate-500{color:rgba(255,255,255,.84)!important}
+.text-slate-400{color:rgba(255,255,255,.78)!important}
+.custom-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.06)!important}
+.custom-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28)!important}
+
+#bakiCustomerGrid h4{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bakiCustomerGrid span{white-space:nowrap;flex-shrink:0}
+
+/* ===== v8 Baki page fix (Sifat circled mobile Baki cards) =====
+   Cards were pale washed with unreadable/overlapping badges and button bars
+   whose text did not match their background. One dark-glass system, clear
+   white Bangla/English text, badges that cannot overlap the name, and
+   full-height buttons. Also sweeps the last pale remnants on other pages. */
+.bg-slate-100,.bg-white\/20,.bg-slate-900\/50,.divide-slate-100>*{
+ background:linear-gradient(155deg,rgba(8,58,43,.82),rgba(3,32,23,.78))!important;
+ border-color:var(--brd)!important;color:#fff!important}
+.divide-slate-100>*{background:none!important}
+/* Section head: title and hint stack on mobile instead of squeezing */
+.baki-head{display:flex;flex-direction:column;gap:3px;margin-bottom:16px}
+.baki-head h3{color:#fff!important;font-size:16px;font-weight:700;line-height:1.4}
+.baki-head span{color:rgba(255,255,255,.82)!important;font-size:12.5px;line-height:1.5}
+@media(min-width:768px){.baki-head{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+ .baki-head span{text-align:right}}
+/* Customer cards */
+#bakiCustomerGrid>div{
+ background:linear-gradient(155deg,rgba(9,62,45,.88),rgba(3,32,23,.84))!important;
+ border:1px solid var(--brd2)!important;border-radius:16px!important;padding:16px!important;
+ backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.30)!important}
+.baki-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.baki-name{color:#fff!important;font-size:15.5px;font-weight:700;line-height:1.4;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.baki-badge{display:inline-flex;align-items:center;flex-shrink:0;white-space:nowrap;
+ padding:4px 10px!important;border-radius:9999px!important;font-size:11.5px!important;font-weight:700;line-height:1.5}
+.baki-meta{color:rgba(255,255,255,.84)!important;font-size:12.5px;line-height:1.55}
+.baki-due{color:#fbbf24!important;font-size:17px;font-weight:800;line-height:1.45;margin-top:8px}
+.baki-due.paid{color:#34d399!important}
+.baki-actions{display:flex;gap:10px;margin-top:2px}
+.baki-actions button{flex:1;min-height:42px;padding:9px 8px!important;border-radius:10px!important;
+ font-size:13px!important;font-weight:700;line-height:1.4;white-space:nowrap}
+.btn-collect{background:linear-gradient(160deg,#059669,#047857)!important;color:#fff!important;
+ border:1px solid rgba(110,231,183,.5)!important;box-shadow:0 8px 20px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.btn-remind{background:rgba(255,255,255,.09)!important;color:#fff!important;
+ border:1px solid var(--brd2)!important;backdrop-filter:blur(12px) saturate(150%)}
+.btn-remind:hover{background:rgba(255,255,255,.16)!important}
+/* Baki KPI cards: same dark glass, clear labels */
+#tab-baki .bg-white p:first-child{color:rgba(255,255,255,.82)!important;font-size:12.5px}
+#tab-baki .text-amber-700{color:#fbbf24!important}
+#tab-baki .text-emerald-700{color:#34d399!important}
+/* Mobile tables: badges wrap inside their column, headers never clip */
+@media(max-width:767px){
+ #tab-ledger th,#tab-inventory th{font-size:10.5px!important;letter-spacing:.04em;padding:10px 6px!important;word-break:break-word}
+ #tab-ledger td,#tab-inventory td{padding:10px 6px!important}
+ #tab-ledger td:nth-child(2) span{display:inline-block;white-space:normal!important;text-align:center;line-height:1.45;max-width:100%}
+ #tab-ledger th:nth-child(5),#tab-ledger td:nth-child(5){padding-right:10px!important}
+ #tab-inventory td:nth-child(6) span{display:inline-block;white-space:nowrap}
+ #tab-inventory td:nth-child(7) button{white-space:normal;width:100%;padding:6px 4px!important;font-size:11px!important;line-height:1.45}
 }
 @media print{#bottomNav,#moreSheet{display:none!important}body{background:#fff!important;color:#000!important}}
 </style>
@@ -304,7 +413,7 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div class="min-w-0">
-          <h2 id="pageTitle" class="text-lg sm:text-xl font-bold text-slate-900 truncate">ভয়েস-ফার্স্ট লেজার ড্যাশবোর্ড</h2>
+          <h2 id="pageTitle" class="text-lg sm:text-xl font-bold text-slate-900 truncate">ড্যাশবোর্ড</h2>
           <p id="pageSubtitle" class="text-xs text-slate-500 hidden sm:block">Speak naturally for automated ledger, stock sync & real-time alternative credit scoring</p>
         </div>
       </div>
@@ -610,9 +719,9 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-base font-bold text-slate-900">গ্রাহকভিত্তিক বাকি তালিকা ও স্মার্ট তাগাদা</h3>
-            <span class="text-xs text-slate-500">এক ক্লিকে বাকি আদায় বা SMS/WhatsApp তাগাদা পাঠান</span>
+          <div class="baki-head">
+            <h3>গ্রাহকভিত্তিক বাকি তালিকা ও স্মার্ট তাগাদা</h3>
+            <span>এক ক্লিকে বাকি আদায় বা SMS/WhatsApp তাগাদা পাঠান</span>
           </div>
           <div id="bakiCustomerGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
         </div>
@@ -1112,12 +1221,12 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
       };
 
       const TAB_TITLES = {
-        dashboard: { bn: 'ভয়েস-ফার্স্ট লেজার ড্যাশবোর্ড', en: 'Voice-First Ledger Dashboard' },
-        ledger: { bn: 'স্বয়ংক্রিয় অডিট লেজার', en: 'Automated Audit Ledger' },
-        baki: { bn: 'বাকি খাতা ও গ্রাহক ব্যবস্থাপনা', en: 'Baki Khata & Customer Credit' },
-        inventory: { bn: 'স্মার্ট ইনভেন্টরি ও টার্নওভার', en: 'Smart Inventory & Turnover' },
-        credit: { bn: 'অল্টারনেটিভ ক্রেডিট স্কোরিং (XAI)', en: 'Explainable Alternative Credit Scoring' },
-        loans: { bn: 'জামানতবিহীন SME লোন ও এমএফএস', en: 'Collateral-Free SME Loans & MFS Bridge' }
+        dashboard: { bn: 'ড্যাশবোর্ড', en: 'Dashboard' },
+        ledger: { bn: 'লেজার খাতা', en: 'Ledger' },
+        baki: { bn: 'বাকি খাতা', en: 'Baki' },
+        inventory: { bn: 'স্টক', en: 'Inventory' },
+        credit: { bn: 'ক্রেডিট স্কোর', en: 'Credit' },
+        loans: { bn: 'লোন ও MFS', en: 'Loans' }
       };
 
       // ==================== HELPERS ====================
@@ -1960,8 +2069,8 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
-            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: 'rgba(255,255,255,.88)', font: { size: 11.5 } } } },
+            scales: { y: { beginAtZero: true, ticks: { color: 'rgba(255,255,255,.78)' }, grid: { color: 'rgba(255,255,255,.10)' } }, x: { ticks: { color: 'rgba(255,255,255,.88)' }, grid: { display: false } } }
           }
         });
       }
@@ -2004,31 +2113,32 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
           return { name: name, given: c.given, collected: c.collected, due: due, rate: rate, lastTs: c.lastTs };
         }).sort(function (a, b) { return b.due - a.due; });
 
-        document.getElementById('bakiCustomerCount').textContent = toBnDigits(entries.length) + ' জন';
+        document.getElementById('bakiCustomerCount').textContent = toBnDigits(entries.length) + (state.lang === 'en' ? ' customers' : ' জন');
         document.getElementById('bakiOutstandingSum').textContent = formatTk(metrics.outstandingBaki);
         document.getElementById('bakiRecoveryRateCard').textContent = toBnDigits(metrics.pillars[0].score) + '%';
 
         const grid = document.getElementById('bakiCustomerGrid');
         if (!entries.length) {
-          grid.innerHTML = '<p class="text-xs text-slate-400 col-span-full text-center py-6">কোনো বাকি গ্রাহক নেই</p>';
+          grid.innerHTML = '<p class="text-xs text-slate-400 col-span-full text-center py-6">' + (state.lang === 'en' ? 'No baki customers yet' : 'কোনো বাকি গ্রাহক নেই') + '</p>';
           return;
         }
 
         grid.innerHTML = entries.map(function (c) {
+          const en = state.lang === 'en';
           const statusBadge = c.due === 0
-            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">পরিশোধিত</span>'
+            ? '<span class="baki-badge bg-emerald-100">' + (en ? 'Paid' : 'পরিশোধিত') + '</span>'
             : c.rate >= 60
-              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800">ভালো গ্রাহক</span>'
-              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">তাগাদা প্রয়োজন</span>';
-          return '<div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">' +
+              ? '<span class="baki-badge bg-sky-100">' + (en ? 'Good customer' : 'ভালো গ্রাহক') + '</span>'
+              : '<span class="baki-badge bg-amber-100">' + (en ? 'Reminder needed' : 'তাগাদা প্রয়োজন') + '</span>';
+          return '<div class="flex flex-col justify-between gap-3">' +
             '<div>' +
-            '<div class="flex items-center justify-between mb-1"><h4 class="font-bold text-slate-900">' + c.name + '</h4>' + statusBadge + '</div>' +
-            '<p class="text-xs text-slate-500">মোট বাকি: ' + formatTk(c.given) + ' • আদায়: ' + formatTk(c.collected) + '</p>' +
-            '<p class="text-lg font-extrabold text-amber-700 mt-2">বাকি পাওনা: ' + formatTk(c.due) + '</p>' +
+            '<div class="baki-card-top"><h4 class="baki-name">' + c.name + '</h4>' + statusBadge + '</div>' +
+            '<p class="baki-meta">' + (en ? 'Total baki: ' : 'মোট বাকি: ') + formatTk(c.given) + ' • ' + (en ? 'Collected: ' : 'আদায়: ') + formatTk(c.collected) + '</p>' +
+            '<p class="baki-due' + (c.due === 0 ? ' paid' : '') + '">' + (en ? 'Due: ' : 'বাকি পাওনা: ') + formatTk(c.due) + '</p>' +
             '</div>' +
-            '<div class="flex gap-2">' +
-            (c.due > 0 ? '<button type="button" data-collect-name="' + c.name + '" data-collect-due="' + c.due + '" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">✓ বাকি আদায়</button>' : '') +
-            '<button type="button" data-remind-name="' + c.name + '" data-remind-due="' + c.due + '" class="flex-1 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">তাগাদা মেসেজ</button>' +
+            '<div class="baki-actions">' +
+            (c.due > 0 ? '<button type="button" data-collect-name="' + c.name + '" data-collect-due="' + c.due + '" class="btn-collect">' + (en ? 'Collect baki' : 'বাকি আদায়') + '</button>' : '') +
+            '<button type="button" data-remind-name="' + c.name + '" data-remind-due="' + c.due + '" class="btn-remind">' + (en ? 'Remind' : 'তাগাদা মেসেজ') + '</button>' +
             '</div>' +
             '</div>';
         }).join('');
@@ -2111,7 +2221,7 @@ tbody tr:hover{background:rgba(255,255,255,.06)!important}
               responsive: true,
               maintainAspectRatio: false,
               scales: { r: { min: 0, max: 100, ticks: { display: false } } },
-              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, color: 'rgba(255,255,255,.88)', font: { size: 11.5 } } } }
             }
           });
         }
