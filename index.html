@@ -66,6 +66,7 @@
     .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     .tab-panel { display: none; }
+    .tab-panel:not(.active) { display: none !important; }
     .tab-panel.active { display: block; animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     @media print {
@@ -429,7 +430,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
 @media(min-width:1024px){
  #homeHero{display:none!important}
  #todayHead{display:none!important}
- #tab-dashboard{display:flex;flex-direction:column;gap:20px}
+ #tab-dashboard.active{display:flex;flex-direction:column;gap:20px}
  #tab-dashboard>*{margin-top:0!important}
  #tab-dashboard>.kpi-grid{order:1}
  #tab-dashboard>.quick-actions{order:2}
@@ -2523,6 +2524,7 @@ h1,h2,h3,#pageTitle,#kpiTotalSales,#kpiTotalBaki,#kpiNetCash,#kpiCreditScore,#cr
           document.getElementById('pageTitle').textContent = TAB_TITLES[tabId][state.lang];
         }
         closeSidebar();
+        window.scrollTo({top:0,behavior:'smooth'});
         if (tabId === 'dashboard') renderCashflowChart();
         if (tabId === 'credit') renderCreditSection(computeFinancialMetrics());
       }
