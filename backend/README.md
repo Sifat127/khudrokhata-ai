@@ -35,3 +35,5 @@ unauthorized 401, logout invalidation — all pass.
 - Root directory: `backend`
 - Build command: `npm install`
 - Deploy command: `npm run deploy`
+
+Deploy note: Workers Builds deploys backend/ on push to main (2026-12-25).
